@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"time"
 )
 
@@ -82,6 +83,24 @@ func PersistToFile() {
 	}
 }
 
+func Delete(id int) {
+	filteredTasks := []*Task{}
+	deleted := false
+	for _, task := range tasks {
+		if task.ID == id {
+			deleted = true
+			continue
+		}
+		filteredTasks = append(filteredTasks, task)
+	}
+	if !deleted {
+		fmt.Printf("ERROR: task id %d not found\n", id)
+		os.Exit(1)
+	}
+	tasks = filteredTasks
+	PersistToFile()
+}
+
 func Persist(task *Task) {
 	tasks = append(tasks, task)
 	PersistToFile()
@@ -111,16 +130,15 @@ func main() {
 		Persist(task)
 		fmt.Printf("INFO: Added task: %s\n", description)
 		break
-	case COMMAND_UPDATE:
-		if argl := len(args); argl != 2 {
+	case COMMAND_DELETE:
+		if argl := len(args); argl != 1 {
 			fmt.Printf("ERROR: expected exactly 2 arguments, got %d\n", argl)
 			os.Exit(1)
 		}
-		id := 2
-		description := args[1]
-		task := NewTask(id, description)
-		Persist(task)
-		fmt.Printf("INFO: Added task: %s\n", description)
+		id, err := strconv.Atoi(args[0])
+		CheckError(err)
+		Delete(id)
+		fmt.Printf("INFO: deleted task id: %d\n", id)
 	default:
 		fmt.Printf("Command not implemented: %s\n", command)
 	}

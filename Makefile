@@ -10,3 +10,6 @@ add: build
 	./task-cli add "Workout" 
 	cat tasks.json
 
+delete: build
+	./task-cli delete 3
+	cat tasks.json
