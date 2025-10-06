@@ -88,6 +88,12 @@ func Persist(task *Task) {
 }
 
 func main() {
+	if len(os.Args) < 2 {
+		fmt.Printf("ERROR: Not enough arguments, expected at least 2 args and got %d\n", len(os.Args))
+		fmt.Printf("ERROR: Try %s list\n", os.Args[0])
+		return
+	}
+
 	LoadFile()
 
 	command := os.Args[1]
