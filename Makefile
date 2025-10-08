@@ -11,5 +11,8 @@ add: build
 	cat tasks.json
 
 delete: build
-	./task-cli delete 3
+	./task-cli delete $(ID)
 	cat tasks.json
+
+list: build
+	./task-cli list

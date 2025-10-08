@@ -83,7 +83,7 @@ func PersistToFile() {
 	}
 }
 
-func Delete(id int) {
+func DeleteTask(id int) {
 	filteredTasks := []*Task{}
 	deleted := false
 	for _, task := range tasks {
@@ -104,6 +104,22 @@ func Delete(id int) {
 func Persist(task *Task) {
 	tasks = append(tasks, task)
 	PersistToFile()
+}
+
+func ListTasks() {
+	higher := 0
+	for _, task := range tasks {
+		if size := len(task.Description); size > higher {
+			higher = size
+		}
+	}
+
+	// TODO: Implement proper table rendering
+	//fmt.Printf("ID  | Description | Status | CreatedAt | UpdatedAt\n")
+
+	for _, task := range tasks {
+		fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
+	}
 }
 
 func main() {
@@ -137,8 +153,14 @@ func main() {
 		}
 		id, err := strconv.Atoi(args[0])
 		CheckError(err)
-		Delete(id)
+		DeleteTask(id)
 		fmt.Printf("INFO: deleted task id: %d\n", id)
+	case COMMAND_LIST:
+		if argl := len(args); argl != 0 {
+			fmt.Printf("ERROR: expected exactly 0 arguments, got %d\n", argl)
+			os.Exit(1)
+		}
+		ListTasks()
 	default:
 		fmt.Printf("Command not implemented: %s\n", command)
 	}
