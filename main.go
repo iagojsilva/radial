@@ -152,7 +152,7 @@ func Persist(task *Task) {
 	PersistToFile()
 }
 
-func ListTasks() {
+func ListTasks(status Status) {
 	higher := 0
 	for _, task := range tasks {
 		if size := len(task.Description); size > higher {
@@ -164,7 +164,12 @@ func ListTasks() {
 	//fmt.Printf("ID  | Description | Status | CreatedAt | UpdatedAt\n")
 
 	for _, task := range tasks {
-		fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
+		if status == "" {
+			fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
+		}
+		if task.Status == status {
+			fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
+		}
 	}
 }
 
@@ -194,7 +199,7 @@ func main() {
 		break
 	case COMMAND_DELETE:
 		if argl := len(args); argl != 1 {
-			fmt.Printf("ERROR: expected exactly 1 arguments, got %d\n", argl)
+			fmt.Printf("ERROR: expected exactly 1 argument, got %d\n", argl)
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
@@ -214,7 +219,7 @@ func main() {
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_MARK_IN_PROGRESS:
 		if argl := len(args); argl != 1 {
-			fmt.Printf("ERROR: expected exactly 1 arguments, got %d\n", argl)
+			fmt.Printf("ERROR: expected exactly 1 argument, got %d\n", argl)
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
@@ -224,7 +229,7 @@ func main() {
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_MARK_DONE:
 		if argl := len(args); argl != 1 {
-			fmt.Printf("ERROR: expected exactly 1 arguments, got %d\n", argl)
+			fmt.Printf("ERROR: expected exactly 1 argument, got %d\n", argl)
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
@@ -233,15 +238,29 @@ func main() {
 		UpdateTaskStatus(id, DONE)
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_LIST:
-		if argl := len(args); argl != 0 {
-			fmt.Printf("ERROR: expected exactly 0 arguments, got %d\n", argl)
+		argl := len(args)
+		if argl > 1 {
+			fmt.Printf("ERROR: expected at max 1 argument, got %d\n", argl)
 			os.Exit(1)
 		}
-		ListTasks()
+		status := ""
+		if argl == 1 {
+			status = args[0]
+			err := ValidateStatus(Status(status))
+			CheckError(err)
+		}
+		ListTasks(status)
 	default:
 		fmt.Printf("Command not implemented: %s\n", command)
 	}
 
+}
+
+func ValidateStatus(status Status) error {
+	if status != DONE && status != TODO && status != IN_PROGRESS {
+		return fmt.Errorf("Status: %s, is not valid", status)
+	}
+	return nil
 }
 
 func CheckError(err error) {

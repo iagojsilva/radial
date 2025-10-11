@@ -28,4 +28,7 @@ delete: build
 	cat tasks.json
 
 list: build
+	./task-cli list todo
+	./task-cli list done
+	./task-cli list in-progress
 	./task-cli list
