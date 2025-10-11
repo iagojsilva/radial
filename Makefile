@@ -2,12 +2,15 @@ build:
 	go build .
 add: build
 	./task-cli add "Buy Groceries" 
-	cat tasks.json
 	./task-cli add "Do Homework" 
-	cat tasks.json
 	./task-cli add "Clean the house" 
-	cat tasks.json
 	./task-cli add "Workout" 
+	./task-cli list
+
+
+update: build
+	./task-cli update 1 "Buy Groceries (Online)"
+	./task-cli update 2 "Do Homework (Online)"
 	cat tasks.json
 
 delete: build

@@ -83,6 +83,25 @@ func PersistToFile() {
 	}
 }
 
+func UpdateTask(id int, description string) {
+	updatedTasks := []*Task{}
+	updated := false
+	for _, task := range tasks {
+		if task.ID == id {
+			task.Description = description
+			task.UpdatedAt = time.Now()
+			updated = true
+		}
+		updatedTasks = append(updatedTasks, task)
+	}
+	if !updated {
+		fmt.Printf("ERROR: task id %d not found\n", id)
+		os.Exit(1)
+	}
+	tasks = updatedTasks
+	PersistToFile()
+}
+
 func DeleteTask(id int) {
 	filteredTasks := []*Task{}
 	deleted := false
@@ -148,13 +167,24 @@ func main() {
 		break
 	case COMMAND_DELETE:
 		if argl := len(args); argl != 1 {
-			fmt.Printf("ERROR: expected exactly 2 arguments, got %d\n", argl)
+			fmt.Printf("ERROR: expected exactly 1 arguments, got %d\n", argl)
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
 		CheckError(err)
 		DeleteTask(id)
 		fmt.Printf("INFO: deleted task id: %d\n", id)
+	case COMMAND_UPDATE:
+		if argl := len(args); argl != 2 {
+			fmt.Printf("ERROR: expected exactly 2 arguments, got %d\n", argl)
+			os.Exit(1)
+		}
+		id, err := strconv.Atoi(args[0])
+		CheckError(err)
+
+		description := args[1]
+		UpdateTask(id, description)
+		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_LIST:
 		if argl := len(args); argl != 0 {
 			fmt.Printf("ERROR: expected exactly 0 arguments, got %d\n", argl)
