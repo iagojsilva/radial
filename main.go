@@ -9,12 +9,20 @@ import (
 	"time"
 )
 
+type Status = string
+
+const (
+	TODO        Status = "todo"
+	IN_PROGRESS Status = "in-progress"
+	DONE        Status = "done"
+)
+
 const (
 	COMMAND_ADD              = "add"
 	COMMAND_UPDATE           = "update"
 	COMMAND_DELETE           = "delete"
 	COMMAND_MARK_IN_PROGRESS = "mark-in-progress"
-	COMMAND_MARK_DONE        = "mark-in-done"
+	COMMAND_MARK_DONE        = "mark-done"
 	COMMAND_LIST             = "list"
 
 	STATUS_TODO        = "todo"
@@ -83,7 +91,26 @@ func PersistToFile() {
 	}
 }
 
-func UpdateTask(id int, description string) {
+func UpdateTaskStatus(id int, status Status) {
+	updatedTasks := []*Task{}
+	updated := false
+	for _, task := range tasks {
+		if task.ID == id {
+			task.Status = status
+			task.UpdatedAt = time.Now()
+			updated = true
+		}
+		updatedTasks = append(updatedTasks, task)
+	}
+	if !updated {
+		fmt.Printf("ERROR: task id %d not found\n", id)
+		os.Exit(1)
+	}
+	tasks = updatedTasks
+	PersistToFile()
+}
+
+func UpdateTaskDescription(id int, description string) {
 	updatedTasks := []*Task{}
 	updated := false
 	for _, task := range tasks {
@@ -183,7 +210,27 @@ func main() {
 		CheckError(err)
 
 		description := args[1]
-		UpdateTask(id, description)
+		UpdateTaskDescription(id, description)
+		fmt.Printf("INFO: updated task id: %d\n", id)
+	case COMMAND_MARK_IN_PROGRESS:
+		if argl := len(args); argl != 1 {
+			fmt.Printf("ERROR: expected exactly 1 arguments, got %d\n", argl)
+			os.Exit(1)
+		}
+		id, err := strconv.Atoi(args[0])
+		CheckError(err)
+
+		UpdateTaskStatus(id, IN_PROGRESS)
+		fmt.Printf("INFO: updated task id: %d\n", id)
+	case COMMAND_MARK_DONE:
+		if argl := len(args); argl != 1 {
+			fmt.Printf("ERROR: expected exactly 1 arguments, got %d\n", argl)
+			os.Exit(1)
+		}
+		id, err := strconv.Atoi(args[0])
+		CheckError(err)
+
+		UpdateTaskStatus(id, DONE)
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_LIST:
 		if argl := len(args); argl != 0 {

@@ -11,7 +11,17 @@ add: build
 update: build
 	./task-cli update 1 "Buy Groceries (Online)"
 	./task-cli update 2 "Do Homework (Online)"
-	cat tasks.json
+	./task-cli list
+
+mark-in-progress: build
+	./task-cli mark-in-progress 1
+	./task-cli mark-in-progress 2
+	./task-cli list
+
+mark-done: build
+	./task-cli mark-done 1
+	./task-cli mark-done 2
+	./task-cli list
 
 delete: build
 	./task-cli delete $(ID)
