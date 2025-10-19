@@ -21,7 +21,8 @@ const (
 	COMMAND_LIST             = "list"
 )
 
-func LoadFile() *os.File {
+func LoadTasksFromFile() []*t.Task {
+	tasks := []*t.Task{}
 	_, err := os.Stat(FILENAME)
 	if err != nil {
 		file, err = os.Create(FILENAME)
@@ -44,7 +45,7 @@ func LoadFile() *os.File {
 		tasks = append(tasks, &task)
 	}
 
-	return file
+	return tasks
 }
 
 var file *os.File
@@ -74,7 +75,7 @@ func main() {
 		return
 	}
 
-	LoadFile()
+	tasks = LoadTasksFromFile()
 
 	command := os.Args[1]
 	args := os.Args[2:]
