@@ -3,11 +3,11 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	"os"
 	"strconv"
 
 	t "task-cli/internal/task"
+	"task-cli/util"
 )
 
 const (
@@ -21,45 +21,17 @@ const (
 	COMMAND_LIST             = "list"
 )
 
-func LoadTasksFromFile() []*t.Task {
-	tasks := []*t.Task{}
-	_, err := os.Stat(FILENAME)
-	if err != nil {
-		file, err = os.Create(FILENAME)
-		CheckError(err)
-	}
-
-	file, err = os.OpenFile(FILENAME, os.O_RDWR, os.ModeAppend)
-	CheckError(err)
-
-	decoder := json.NewDecoder(file)
-	for {
-		task := t.Task{}
-		err := decoder.Decode(&task)
-		if err != nil {
-			if err == io.EOF {
-				break
-			}
-			panic(err)
-		}
-		tasks = append(tasks, &task)
-	}
-
-	return tasks
-}
-
-var file *os.File
 var tasks = []*t.Task{}
 
 func PersistToFile() {
 	fileTrunc, err := os.OpenFile(FILENAME, os.O_RDWR|os.O_TRUNC, os.ModeAppend)
-	CheckError(err)
+	util.CheckError(err)
 	for _, task := range tasks {
 		rawTask, err := json.Marshal(task)
-		CheckError(err)
+		util.CheckError(err)
 		rawTask = append(rawTask, []byte("\n")...)
 		_, err = fileTrunc.Write(rawTask)
-		CheckError(err)
+		util.CheckError(err)
 	}
 }
 
@@ -75,7 +47,7 @@ func main() {
 		return
 	}
 
-	tasks = LoadTasksFromFile()
+	tasks = t.LoadTasksFromFile(FILENAME)
 
 	command := os.Args[1]
 	args := os.Args[2:]
@@ -98,7 +70,7 @@ func main() {
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
-		CheckError(err)
+		util.CheckError(err)
 		tasks = t.DeleteTask(tasks, id)
 		PersistToFile()
 		fmt.Printf("INFO: deleted task id: %d\n", id)
@@ -108,7 +80,7 @@ func main() {
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
-		CheckError(err)
+		util.CheckError(err)
 
 		description := args[1]
 		tasks = t.UpdateTaskDescription(tasks, id, description)
@@ -120,7 +92,7 @@ func main() {
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
-		CheckError(err)
+		util.CheckError(err)
 
 		tasks = t.UpdateTaskStatus(tasks, id, t.STATUS_IN_PROGRESS)
 		PersistToFile()
@@ -131,7 +103,7 @@ func main() {
 			os.Exit(1)
 		}
 		id, err := strconv.Atoi(args[0])
-		CheckError(err)
+		util.CheckError(err)
 
 		tasks = t.UpdateTaskStatus(tasks, id, t.STATUS_DONE)
 		PersistToFile()
@@ -146,7 +118,7 @@ func main() {
 		if argl == 1 {
 			status = args[0]
 			err := ValidateStatus(t.Status(status))
-			CheckError(err)
+			util.CheckError(err)
 		}
 		t.ListTasks(tasks, status)
 	default:
@@ -160,12 +132,6 @@ func ValidateStatus(status t.Status) error {
 		return fmt.Errorf("Status: %s, is not valid", status)
 	}
 	return nil
-}
-
-func CheckError(err error) {
-	if err != nil {
-		panic(err)
-	}
 }
 
 func GetLastID() int {
