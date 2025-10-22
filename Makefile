@@ -25,7 +25,8 @@ mark-done: build
 
 delete: build
 	./task-cli delete $(ID)
-	cat tasks.json
+	./task-cli list
+
 
 list: build
 	./task-cli list todo
