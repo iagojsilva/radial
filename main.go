@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -22,23 +21,6 @@ const (
 )
 
 var tasks = []*t.Task{}
-
-func PersistToFile() {
-	fileTrunc, err := os.OpenFile(FILENAME, os.O_RDWR|os.O_TRUNC, os.ModeAppend)
-	util.CheckError(err)
-	for _, task := range tasks {
-		rawTask, err := json.Marshal(task)
-		util.CheckError(err)
-		rawTask = append(rawTask, []byte("\n")...)
-		_, err = fileTrunc.Write(rawTask)
-		util.CheckError(err)
-	}
-}
-
-func Persist(task *t.Task) {
-	tasks = append(tasks, task)
-	PersistToFile()
-}
 
 func main() {
 	if len(os.Args) < 2 {
@@ -61,7 +43,8 @@ func main() {
 		description := args[0]
 		id := GetLastID() + 1
 		task := t.NewTask(id, description)
-		Persist(task)
+		tasks = append(tasks, task)
+		t.PersistToFile(FILENAME, tasks)
 		fmt.Printf("INFO: Added task: %s\n", description)
 		break
 	case COMMAND_DELETE:
@@ -72,7 +55,7 @@ func main() {
 		id, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 		tasks = t.DeleteTask(tasks, id)
-		PersistToFile()
+		t.PersistToFile(FILENAME, tasks)
 		fmt.Printf("INFO: deleted task id: %d\n", id)
 	case COMMAND_UPDATE:
 		if argl := len(args); argl != 2 {
@@ -84,7 +67,7 @@ func main() {
 
 		description := args[1]
 		tasks = t.UpdateTaskDescription(tasks, id, description)
-		PersistToFile()
+		t.PersistToFile(FILENAME, tasks)
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_MARK_IN_PROGRESS:
 		if argl := len(args); argl != 1 {
@@ -95,7 +78,7 @@ func main() {
 		util.CheckError(err)
 
 		tasks = t.UpdateTaskStatus(tasks, id, t.STATUS_IN_PROGRESS)
-		PersistToFile()
+		t.PersistToFile(FILENAME, tasks)
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_MARK_DONE:
 		if argl := len(args); argl != 1 {
@@ -106,7 +89,7 @@ func main() {
 		util.CheckError(err)
 
 		tasks = t.UpdateTaskStatus(tasks, id, t.STATUS_DONE)
-		PersistToFile()
+		t.PersistToFile(FILENAME, tasks)
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_LIST:
 		argl := len(args)

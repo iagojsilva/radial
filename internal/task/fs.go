@@ -34,3 +34,15 @@ func LoadTasksFromFile(filename string) []*Task {
 
 	return tasks
 }
+
+func PersistToFile(filename string, tasks []*Task) {
+	fileTrunc, err := os.OpenFile(filename, os.O_RDWR|os.O_TRUNC, os.ModeAppend)
+	util.CheckError(err)
+	for _, task := range tasks {
+		rawTask, err := json.Marshal(task)
+		util.CheckError(err)
+		rawTask = append(rawTask, []byte("\n")...)
+		_, err = fileTrunc.Write(rawTask)
+		util.CheckError(err)
+	}
+}
