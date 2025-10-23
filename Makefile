@@ -1,35 +1,35 @@
 build: 
-	go build .
+	go build ./cmd/main.go
 add: build
-	./task-cli add "Buy Groceries" 
-	./task-cli add "Do Homework" 
-	./task-cli add "Clean the house" 
-	./task-cli add "Workout" 
-	./task-cli list
+	./main add "Buy Groceries" 
+	./main add "Do Homework" 
+	./main add "Clean the house" 
+	./main add "Workout" 
+	./main list
 
 
 update: build
-	./task-cli update 1 "Buy Groceries (Online)"
-	./task-cli update 2 "Do Homework (Online)"
-	./task-cli list
+	./main update 1 "Buy Groceries (Online)"
+	./main update 2 "Do Homework (Online)"
+	./main list
 
 mark-in-progress: build
-	./task-cli mark-in-progress 1
-	./task-cli mark-in-progress 2
-	./task-cli list
+	./main mark-in-progress 1
+	./main mark-in-progress 2
+	./main list
 
 mark-done: build
-	./task-cli mark-done 1
-	./task-cli mark-done 2
-	./task-cli list
+	./main mark-done 1
+	./main mark-done 2
+	./main list
 
 delete: build
-	./task-cli delete $(ID)
-	./task-cli list
+	./main delete $(ID)
+	./main list
 
 
 list: build
-	./task-cli list todo
-	./task-cli list done
-	./task-cli list in-progress
-	./task-cli list
+	./main list todo
+	./main list done
+	./main list in-progress
+	./main list
