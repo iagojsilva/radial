@@ -22,6 +22,20 @@ type Task struct {
 	UpdatedAt   time.Time `json:"updatedAt"`
 }
 
+func ValidateStatus(status Status) error {
+	if status != STATUS_DONE && status != STATUS_TODO && status != STATUS_IN_PROGRESS {
+		return fmt.Errorf("Status: %s, is not valid", status)
+	}
+	return nil
+}
+
+func GetLastID(tasks []*Task) int {
+	if len(tasks) == 0 {
+		return 0
+	}
+	return tasks[len(tasks)-1].ID
+}
+
 func NewTask(id int, description string) *Task {
 	return &Task{
 		ID:          id,

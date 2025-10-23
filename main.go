@@ -41,7 +41,7 @@ func main() {
 			os.Exit(1)
 		}
 		description := args[0]
-		id := GetLastID() + 1
+		id := t.GetLastID(tasks) + 1
 		task := t.NewTask(id, description)
 		tasks = append(tasks, task)
 		t.PersistToFile(FILENAME, tasks)
@@ -100,7 +100,7 @@ func main() {
 		status := ""
 		if argl == 1 {
 			status = args[0]
-			err := ValidateStatus(t.Status(status))
+			err := t.ValidateStatus(t.Status(status))
 			util.CheckError(err)
 		}
 		t.ListTasks(tasks, status)
@@ -108,18 +108,4 @@ func main() {
 		fmt.Printf("Command not implemented: %s\n", command)
 	}
 
-}
-
-func ValidateStatus(status t.Status) error {
-	if status != t.STATUS_DONE && status != t.STATUS_TODO && status != t.STATUS_IN_PROGRESS {
-		return fmt.Errorf("Status: %s, is not valid", status)
-	}
-	return nil
-}
-
-func GetLastID() int {
-	if len(tasks) == 0 {
-		return 0
-	}
-	return tasks[len(tasks)-1].ID
 }
