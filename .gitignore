@@ -1,3 +1,4 @@
 *.swp
 task-cli
+main
 tasks.json
