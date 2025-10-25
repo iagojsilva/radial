@@ -6,13 +6,49 @@ import (
 	"time"
 )
 
-type Status = string
+type TaskDB interface {
+	SaveIO(task Task) error
+	PutIO(id int, task Task) error
+	DeleteIO(id int) error
+	GetIO(id int) (Task, error)
+	GetAllIO() ([]Task, error)
+}
 
-const (
-	STATUS_TODO        = "todo"
-	STATUS_DONE        = "done"
-	STATUS_IN_PROGRESS = "in-progress"
-)
+type TaskService struct {
+	tasks []Task
+	TaskDB
+}
+
+func NewTaskService(taskDB TaskDB) *TaskService {
+	return &TaskService{
+		TaskDB: taskDB,
+	}
+}
+
+func (ts *TaskService) Save(task Task) error {
+	fmt.Printf("saving task with ID: %d", task.ID)
+	return ts.SaveIO(task)
+}
+
+func (ts *TaskService) Put(id int, task Task) error {
+	fmt.Printf("putting task with ID: %d", id)
+	return ts.PutIO(id, task)
+}
+
+func (ts *TaskService) Delete(id int) error {
+	fmt.Printf("Deleting task with ID: %d", id)
+	return ts.DeleteIO(id)
+}
+
+func (ts *TaskService) Get(id int) (Task, error) {
+	fmt.Printf("Getting task with ID: %d", id)
+	return ts.GetIO(id)
+}
+
+func (ts *TaskService) GetAll() ([]Task, error) {
+	fmt.Printf("Getting all tasks\n")
+	return ts.GetAllIO()
+}
 
 type Task struct {
 	ID          int       `json:"id"`
@@ -20,20 +56,6 @@ type Task struct {
 	Status      string    `json:"status"`
 	CreatedAt   time.Time `json:"createdAt"`
 	UpdatedAt   time.Time `json:"updatedAt"`
-}
-
-func ValidateStatus(status Status) error {
-	if status != STATUS_DONE && status != STATUS_TODO && status != STATUS_IN_PROGRESS {
-		return fmt.Errorf("Status: %s, is not valid", status)
-	}
-	return nil
-}
-
-func GetLastID(tasks []*Task) int {
-	if len(tasks) == 0 {
-		return 0
-	}
-	return tasks[len(tasks)-1].ID
 }
 
 func NewTask(id int, description string) *Task {
@@ -115,4 +137,26 @@ func DeleteTask(tasks []*Task, id int) []*Task {
 		os.Exit(1)
 	}
 	return filteredTasks
+}
+
+type Status = string
+
+const (
+	STATUS_TODO        = "todo"
+	STATUS_DONE        = "done"
+	STATUS_IN_PROGRESS = "in-progress"
+)
+
+func ValidateStatus(status Status) error {
+	if status != STATUS_DONE && status != STATUS_TODO && status != STATUS_IN_PROGRESS {
+		return fmt.Errorf("Status: %s, is not valid", status)
+	}
+	return nil
+}
+
+func GetLastID(tasks []*Task) int {
+	if len(tasks) == 0 {
+		return 0
+	}
+	return tasks[len(tasks)-1].ID
 }
