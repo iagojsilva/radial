@@ -5,6 +5,7 @@ import (
 	"os"
 	"strconv"
 
+	"task-cli/adapters/db"
 	t "task-cli/internal/task"
 	"task-cli/util"
 )
@@ -29,7 +30,12 @@ func main() {
 		return
 	}
 
+	fileDB := db.NewFileDB("tasks.json")
+
 	tasks = t.LoadTasksFromFile(FILENAME)
+	taskService := t.NewTaskService(fileDB)
+	task := tasks[0]
+	taskService.Save(*task)
 
 	command := os.Args[1]
 	args := os.Args[2:]
