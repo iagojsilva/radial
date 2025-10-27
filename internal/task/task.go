@@ -26,22 +26,22 @@ func NewTaskService(taskDB TaskDB) *TaskService {
 }
 
 func (ts *TaskService) Save(task Task) error {
-	fmt.Printf("saving task with ID: %d", task.ID)
+	fmt.Printf("Saving task with ID: %d\n", task.ID)
 	return ts.SaveIO(task)
 }
 
 func (ts *TaskService) Put(id int, task Task) error {
-	fmt.Printf("putting task with ID: %d", id)
+	fmt.Printf("Putting task with ID: %d\n", id)
 	return ts.PutIO(id, task)
 }
 
 func (ts *TaskService) Delete(id int) error {
-	fmt.Printf("Deleting task with ID: %d", id)
+	fmt.Printf("Deleting task with ID: %d\n", id)
 	return ts.DeleteIO(id)
 }
 
 func (ts *TaskService) Get(id int) (Task, error) {
-	fmt.Printf("Getting task with ID: %d", id)
+	fmt.Printf("Getting task with ID: %d\n", id)
 	return ts.GetIO(id)
 }
 

@@ -16,7 +16,9 @@ type FileDB struct {
 }
 
 func NewFileDB(filename string) *FileDB {
-	file, err := os.OpenFile(filename, os.O_RDWR, os.ModeAppend)
+	_, err := os.Stat(filename)
+
+	file, err := os.OpenFile(filename, os.O_APPEND|os.O_WRONLY|os.O_CREATE, 0644)
 	util.CheckError(err)
 	return &FileDB{
 		filename,
@@ -29,7 +31,7 @@ func (f *FileDB) SaveIO(task t.Task) error {
 	if err != nil {
 		return err
 	}
-	_, err = f.file.Write(rawTask)
+	_, err = f.file.Write(append(rawTask, []byte("\n")...))
 	if err != nil {
 		return err
 	}
