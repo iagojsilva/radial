@@ -106,7 +106,9 @@ func main() {
 			err := t.ValidateStatus(t.Status(status))
 			util.CheckError(err)
 		}
-		t.ListTasks(tasks, status)
+		taskss, err := taskService.GetAll()
+		util.CheckError(err)
+		t.ListTasks(taskss, status)
 	default:
 		fmt.Printf("Command not implemented: %s\n", command)
 	}

@@ -68,7 +68,7 @@ func NewTask(id int, description string) *Task {
 	}
 }
 
-func ListTasks(tasks []*Task, status Status) {
+func ListTasks(tasks []Task, status Status) {
 	higher := 0
 	for _, task := range tasks {
 		if size := len(task.Description); size > higher {

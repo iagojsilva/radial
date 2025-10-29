@@ -2,6 +2,7 @@ package db
 
 import (
 	"encoding/json"
+	"io"
 	"os"
 
 	t "task-cli/internal/task"
@@ -18,7 +19,7 @@ type FileDB struct {
 func NewFileDB(filename string) *FileDB {
 	_, err := os.Stat(filename)
 
-	file, err := os.OpenFile(filename, os.O_APPEND|os.O_WRONLY|os.O_CREATE, 0644)
+	file, err := os.OpenFile(filename, os.O_APPEND|os.O_RDWR|os.O_CREATE, 0644)
 	util.CheckError(err)
 	return &FileDB{
 		filename,
@@ -48,5 +49,20 @@ func (f *FileDB) GetIO(id int) (t.Task, error) {
 	return *task, nil
 }
 func (f *FileDB) GetAllIO() ([]t.Task, error) {
-	return nil, nil
+	tasks := []t.Task{}
+	decoder := json.NewDecoder(f.file)
+
+	for {
+		task := t.Task{}
+		err := decoder.Decode(&task)
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			return nil, err
+		}
+		tasks = append(tasks, task)
+	}
+
+	return tasks, nil
 }
