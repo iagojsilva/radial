@@ -2,6 +2,7 @@ package db
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"os"
 
@@ -62,9 +63,13 @@ func (f *FileDB) PutIO(id int, task t.Task) error {
 func (f *FileDB) DeleteIO(id int) error {
 	return nil
 }
-func (f *FileDB) GetIO(id int) (t.Task, error) {
-	task := t.NewTask(1, "")
-	return *task, nil
+func (f *FileDB) GetIO(id int) (*t.Task, error) {
+	for _, task := range f.tasks {
+		if task.ID == id {
+			return &task, nil
+		}
+	}
+	return nil, fmt.Errorf("Could not find task with id %d", id)
 }
 func (f *FileDB) GetAllIO() ([]t.Task, error) {
 	return f.tasks, nil
