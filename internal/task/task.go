@@ -92,22 +92,10 @@ func ListTasks(tasks []Task, status Status) {
 	}
 }
 
-func UpdateTaskStatus(tasks []*Task, id int, status Status) []*Task {
-	updatedTasks := []*Task{}
-	updated := false
-	for _, task := range tasks {
-		if task.ID == id {
-			task.Status = status
-			task.UpdatedAt = time.Now()
-			updated = true
-		}
-		updatedTasks = append(updatedTasks, task)
-	}
-	if !updated {
-		fmt.Printf("ERROR: task id %d not found\n", id)
-		os.Exit(1)
-	}
-	return updatedTasks
+func UpdateTaskStatus(task Task, status Status) Task {
+	task.Status = status
+	task.UpdatedAt = time.Now()
+	return task
 }
 
 func UpdateTaskDescription(task Task, description string) Task {

@@ -84,8 +84,14 @@ func main() {
 		id, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 
-		tasks = t.UpdateTaskStatus(tasks, id, t.STATUS_IN_PROGRESS)
-		t.PersistToFile(FILENAME, tasks)
+		task, err := taskService.Get(id)
+		util.CheckError(err)
+
+		task = t.UpdateTaskStatus(task, t.STATUS_IN_PROGRESS)
+
+		err = taskService.Put(id, task)
+		util.CheckError(err)
+
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_MARK_DONE:
 		if argl := len(args); argl != 1 {
@@ -95,8 +101,15 @@ func main() {
 		id, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 
-		tasks = t.UpdateTaskStatus(tasks, id, t.STATUS_DONE)
-		t.PersistToFile(FILENAME, tasks)
+		task, err := taskService.Get(id)
+		util.CheckError(err)
+
+		task = t.UpdateTaskStatus(task, t.STATUS_DONE)
+
+		err = taskService.Put(id, task)
+		util.CheckError(err)
+
+		fmt.Printf("INFO: updated task id: %d\n", id)
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_LIST:
 		argl := len(args)
