@@ -62,7 +62,7 @@ func (f *FileDB) SaveIO(tasks []t.Task) error {
 	return nil
 }
 
-func (f *FileDB) PutIO(task t.Task) error {
+func (f *FileDB) AddIO(task t.Task) error {
 	rawTask, err := json.Marshal(task)
 	if err != nil {
 		return err

@@ -8,7 +8,7 @@ import (
 
 type TaskDB interface {
 	SaveIO(tasks []Task) error
-	PutIO(task Task) error
+	AddIO(task Task) error
 	DeleteIO(id int) error
 	GetIO(id int) (*Task, error)
 	GetAllIO() ([]Task, error)
@@ -29,9 +29,9 @@ func (ts *TaskService) Save(tasks []Task) error {
 	return ts.SaveIO(tasks)
 }
 
-func (ts *TaskService) Put(task Task) error {
-	fmt.Printf("Putting task with ID: %d\n", task.ID)
-	return ts.PutIO(task)
+func (ts *TaskService) Add(task Task) error {
+	fmt.Printf("Adding task with ID: %d\n", task.ID)
+	return ts.AddIO(task)
 }
 
 func (ts *TaskService) Delete(id int) error {
