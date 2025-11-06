@@ -46,7 +46,16 @@ func NewFileDB(filename string) *FileDB {
 	}
 }
 
-func (f *FileDB) SaveIO(task t.Task) error {
+func (f *FileDB) SaveIO(tasks []t.Task) error {
+	rawTasks, err := json.Marshal(tasks)
+	if err != nil {
+		return err
+	}
+
+	_, err = f.file.Write(rawTasks)
+	if err != nil {
+		return err
+	}
 	return nil
 }
 
