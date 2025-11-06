@@ -68,8 +68,13 @@ func main() {
 		util.CheckError(err)
 
 		description := args[1]
-		tasks = t.UpdateTaskDescription(tasks, id, description)
-		t.PersistToFile(FILENAME, tasks)
+
+		task, err := taskService.Get(id)
+		util.CheckError(err)
+
+		task = t.UpdateTaskDescription(task, description)
+		err = taskService.Put(id, task)
+
 		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_MARK_IN_PROGRESS:
 		if argl := len(args); argl != 1 {

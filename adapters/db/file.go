@@ -62,6 +62,19 @@ func (f *FileDB) SaveIO(tasks []t.Task) error {
 	return nil
 }
 
+func (f *FileDB) PutIO(id int, task t.Task) error {
+	tasks := []t.Task{}
+	for _, ftask := range f.tasks {
+		if ftask.ID == id {
+			tasks = append(tasks, task)
+			continue
+		}
+		tasks = append(tasks, ftask)
+	}
+	err := f.SaveIO(tasks)
+	return err
+}
+
 func (f *FileDB) AddIO(task t.Task) error {
 	rawTask, err := json.Marshal(task)
 	if err != nil {

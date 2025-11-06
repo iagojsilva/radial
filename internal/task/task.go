@@ -9,6 +9,7 @@ import (
 type TaskDB interface {
 	SaveIO(tasks []Task) error
 	AddIO(task Task) error
+	PutIO(id int, task Task) error
 	DeleteIO(id int) error
 	GetIO(id int) (*Task, error)
 	GetAllIO() ([]Task, error)
@@ -32,6 +33,11 @@ func (ts *TaskService) Save(tasks []Task) error {
 func (ts *TaskService) Add(task Task) error {
 	fmt.Printf("Adding task with ID: %d\n", task.ID)
 	return ts.AddIO(task)
+}
+
+func (ts *TaskService) Put(id int, task Task) error {
+	fmt.Printf("Replacing task with ID: %d\n", id)
+	return ts.PutIO(id, task)
 }
 
 func (ts *TaskService) Delete(id int) error {
@@ -104,22 +110,10 @@ func UpdateTaskStatus(tasks []*Task, id int, status Status) []*Task {
 	return updatedTasks
 }
 
-func UpdateTaskDescription(tasks []*Task, id int, description string) []*Task {
-	updatedTasks := []*Task{}
-	updated := false
-	for _, task := range tasks {
-		if task.ID == id {
-			task.Description = description
-			task.UpdatedAt = time.Now()
-			updated = true
-		}
-		updatedTasks = append(updatedTasks, task)
-	}
-	if !updated {
-		fmt.Printf("ERROR: task id %d not found\n", id)
-		os.Exit(1)
-	}
-	return updatedTasks
+func UpdateTaskDescription(task Task, description string) Task {
+	task.Description = description
+	task.UpdatedAt = time.Now()
+	return task
 }
 
 func DeleteTask(tasks []*Task, id int) []*Task {
