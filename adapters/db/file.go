@@ -14,6 +14,7 @@ const filename = "tasks.json"
 type FileDB struct {
 	filename string
 	file     *os.File
+	tasks    []t.Task
 }
 
 func NewFileDB(filename string) *FileDB {
@@ -21,9 +22,26 @@ func NewFileDB(filename string) *FileDB {
 
 	file, err := os.OpenFile(filename, os.O_APPEND|os.O_RDWR|os.O_CREATE, 0644)
 	util.CheckError(err)
+
+	tasks := []t.Task{}
+
+	decoder := json.NewDecoder(file)
+
+	for {
+		task := t.Task{}
+		err := decoder.Decode(&task)
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			panic(err)
+		}
+		tasks = append(tasks, task)
+	}
 	return &FileDB{
 		filename,
 		file,
+		tasks,
 	}
 }
 
@@ -49,20 +67,5 @@ func (f *FileDB) GetIO(id int) (t.Task, error) {
 	return *task, nil
 }
 func (f *FileDB) GetAllIO() ([]t.Task, error) {
-	tasks := []t.Task{}
-	decoder := json.NewDecoder(f.file)
-
-	for {
-		task := t.Task{}
-		err := decoder.Decode(&task)
-		if err != nil {
-			if err == io.EOF {
-				break
-			}
-			return nil, err
-		}
-		tasks = append(tasks, task)
-	}
-
-	return tasks, nil
+	return f.tasks, nil
 }

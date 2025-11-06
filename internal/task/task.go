@@ -15,7 +15,6 @@ type TaskDB interface {
 }
 
 type TaskService struct {
-	tasks []Task
 	TaskDB
 }
 

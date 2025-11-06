@@ -57,8 +57,7 @@ func main() {
 		}
 		id, err := strconv.Atoi(args[0])
 		util.CheckError(err)
-		tasks = t.DeleteTask(tasks, id)
-		t.PersistToFile(FILENAME, tasks)
+		taskService.Delete(id)
 		fmt.Printf("INFO: deleted task id: %d\n", id)
 	case COMMAND_UPDATE:
 		if argl := len(args); argl != 2 {
