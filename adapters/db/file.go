@@ -47,14 +47,17 @@ func NewFileDB(filename string) *FileDB {
 }
 
 func (f *FileDB) SaveIO(tasks []t.Task) error {
-	rawTasks, err := json.Marshal(tasks)
-	if err != nil {
-		return err
-	}
+	f.file.Truncate(0)
+	for _, task := range tasks {
+		rawTask, err := json.Marshal(task)
+		if err != nil {
+			return err
+		}
 
-	_, err = f.file.Write(rawTasks)
-	if err != nil {
-		return err
+		_, err = f.file.Write(append(rawTask, []byte("\n")...))
+		if err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -71,6 +74,15 @@ func (f *FileDB) PutIO(task t.Task) error {
 	return nil
 }
 func (f *FileDB) DeleteIO(id int) error {
+	tasks := []t.Task{}
+
+	for _, task := range f.tasks {
+		if task.ID == id {
+			continue
+		}
+		tasks = append(tasks, task)
+	}
+	f.SaveIO(tasks)
 	return nil
 }
 func (f *FileDB) GetIO(id int) (*t.Task, error) {
