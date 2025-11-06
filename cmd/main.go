@@ -21,8 +21,6 @@ const (
 	COMMAND_LIST             = "list"
 )
 
-var tasks = []*t.Task{}
-
 func main() {
 	if len(os.Args) < 2 {
 		fmt.Printf("ERROR: Not enough arguments, expected at least 2 args and got %d\n", len(os.Args))
@@ -32,7 +30,6 @@ func main() {
 
 	fileDB := db.NewFileDB("tasks.json")
 
-	tasks = t.LoadTasksFromFile(FILENAME)
 	taskService := t.NewTaskService(fileDB)
 
 	command := os.Args[1]
@@ -45,9 +42,15 @@ func main() {
 			os.Exit(1)
 		}
 		description := args[0]
+
+		tasks, err := taskService.GetAll()
+		util.CheckError(err)
+
 		id := t.GetLastID(tasks) + 1
+
 		task := t.NewTask(id, description)
 		taskService.Add(*task)
+
 		fmt.Printf("INFO: Added task: %s\n", description)
 		break
 	case COMMAND_DELETE:

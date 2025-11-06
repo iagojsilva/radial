@@ -2,7 +2,6 @@ package task
 
 import (
 	"fmt"
-	"os"
 	"time"
 )
 
@@ -104,23 +103,6 @@ func UpdateTaskDescription(task Task, description string) Task {
 	return task
 }
 
-func DeleteTask(tasks []*Task, id int) []*Task {
-	filteredTasks := []*Task{}
-	deleted := false
-	for _, task := range tasks {
-		if task.ID == id {
-			deleted = true
-			continue
-		}
-		filteredTasks = append(filteredTasks, task)
-	}
-	if !deleted {
-		fmt.Printf("ERROR: task id %d not found\n", id)
-		os.Exit(1)
-	}
-	return filteredTasks
-}
-
 type Status = string
 
 const (
@@ -136,7 +118,7 @@ func ValidateStatus(status Status) error {
 	return nil
 }
 
-func GetLastID(tasks []*Task) int {
+func GetLastID(tasks []Task) int {
 	if len(tasks) == 0 {
 		return 0
 	}
