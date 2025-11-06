@@ -47,7 +47,7 @@ func main() {
 		description := args[0]
 		id := t.GetLastID(tasks) + 1
 		task := t.NewTask(id, description)
-		taskService.Save(*task)
+		taskService.Put(*task)
 		fmt.Printf("INFO: Added task: %s\n", description)
 		break
 	case COMMAND_DELETE:

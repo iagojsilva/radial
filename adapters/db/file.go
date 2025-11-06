@@ -47,6 +47,10 @@ func NewFileDB(filename string) *FileDB {
 }
 
 func (f *FileDB) SaveIO(task t.Task) error {
+	return nil
+}
+
+func (f *FileDB) PutIO(task t.Task) error {
 	rawTask, err := json.Marshal(task)
 	if err != nil {
 		return err
@@ -55,9 +59,6 @@ func (f *FileDB) SaveIO(task t.Task) error {
 	if err != nil {
 		return err
 	}
-	return nil
-}
-func (f *FileDB) PutIO(id int, task t.Task) error {
 	return nil
 }
 func (f *FileDB) DeleteIO(id int) error {
