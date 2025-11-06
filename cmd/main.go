@@ -113,7 +113,6 @@ func main() {
 		util.CheckError(err)
 
 		fmt.Printf("INFO: updated task id: %d\n", id)
-		fmt.Printf("INFO: updated task id: %d\n", id)
 	case COMMAND_LIST:
 		argl := len(args)
 		if argl > 1 {
