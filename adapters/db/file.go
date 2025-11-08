@@ -98,13 +98,13 @@ func (f *FileDB) DeleteIO(id int) error {
 	f.SaveIO(tasks)
 	return nil
 }
-func (f *FileDB) GetIO(id int) (*t.Task, error) {
+func (f *FileDB) GetIO(id int) (*t.Task, bool, error) {
 	for _, task := range f.tasks {
 		if task.ID == id {
-			return &task, nil
+			return &task, true, nil
 		}
 	}
-	return nil, fmt.Errorf("Could not find task with id %d", id)
+	return nil, false, fmt.Errorf("Could not find task with id %d", id)
 }
 func (f *FileDB) GetAllIO() ([]t.Task, error) {
 	return f.tasks, nil

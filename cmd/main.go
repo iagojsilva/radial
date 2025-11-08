@@ -72,10 +72,14 @@ func main() {
 
 		description := args[1]
 
-		task, err := taskService.Get(id)
+		taskp, found, err := taskService.Get(id)
+		if !found {
+			fmt.Printf("INFO: could not found task id: %d\n", id)
+			os.Exit(0)
+		}
 		util.CheckError(err)
 
-		task = t.UpdateTaskDescription(task, description)
+		task := t.UpdateTaskDescription(*taskp, description)
 		err = taskService.Put(id, task)
 
 		fmt.Printf("INFO: updated task id: %d\n", id)
@@ -87,10 +91,14 @@ func main() {
 		id, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 
-		task, err := taskService.Get(id)
+		taskp, found, err := taskService.Get(id)
+		if !found {
+			fmt.Printf("INFO: could not found task id: %d\n", id)
+			os.Exit(0)
+		}
 		util.CheckError(err)
 
-		task = t.UpdateTaskStatus(task, t.STATUS_IN_PROGRESS)
+		task := t.UpdateTaskStatus(*taskp, t.STATUS_IN_PROGRESS)
 
 		err = taskService.Put(id, task)
 		util.CheckError(err)
@@ -104,10 +112,14 @@ func main() {
 		id, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 
-		task, err := taskService.Get(id)
+		taskp, found, err := taskService.Get(id)
+		if !found {
+			fmt.Printf("INFO: could not found task id: %d\n", id)
+			os.Exit(0)
+		}
 		util.CheckError(err)
 
-		task = t.UpdateTaskStatus(task, t.STATUS_DONE)
+		task := t.UpdateTaskStatus(*taskp, t.STATUS_DONE)
 
 		err = taskService.Put(id, task)
 		util.CheckError(err)

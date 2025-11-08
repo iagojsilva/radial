@@ -10,7 +10,7 @@ type TaskDB interface {
 	AddIO(task Task) error
 	PutIO(id int, task Task) error
 	DeleteIO(id int) error
-	GetIO(id int) (*Task, error)
+	GetIO(id int) (*Task, bool, error)
 	GetAllIO() ([]Task, error)
 }
 
@@ -44,10 +44,10 @@ func (ts *TaskService) Delete(id int) error {
 	return ts.DeleteIO(id)
 }
 
-func (ts *TaskService) Get(id int) (Task, error) {
+func (ts *TaskService) Get(id int) (*Task, bool, error) {
 	fmt.Printf("Getting task with ID: %d\n", id)
-	task, err := ts.GetIO(id)
-	return *task, err
+	task, found, err := ts.GetIO(id)
+	return task, found, err
 }
 
 func (ts *TaskService) GetAll() ([]Task, error) {
