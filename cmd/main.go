@@ -28,9 +28,10 @@ func main() {
 		return
 	}
 
-	fileDB := db.NewFileDB("tasks.json")
+	db := db.NewFileDB("tasks.json")
+	// db := db.NewSQLiteDB("tasks.db")
 
-	taskService := t.NewTaskService(fileDB)
+	taskService := t.NewTaskService(db)
 
 	command := os.Args[1]
 	args := os.Args[2:]
@@ -43,13 +44,7 @@ func main() {
 		}
 		description := args[0]
 
-		tasks, err := taskService.GetAll()
-		util.CheckError(err)
-
-		id := t.GetLastID(tasks) + 1
-
-		task := t.NewTask(id, description)
-		taskService.Add(*task)
+		taskService.Add(description)
 
 		fmt.Printf("INFO: Added task: %s\n", description)
 		break

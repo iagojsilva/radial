@@ -75,8 +75,10 @@ func (f *FileDB) PutIO(id int, task t.Task) error {
 	return err
 }
 
-func (f *FileDB) AddIO(task t.Task) error {
-	rawTask, err := json.Marshal(task)
+func (f *FileDB) AddIO(description string) error {
+	id := t.GetLastID(f.tasks) + 1
+	task := t.NewTask(id, description)
+	rawTask, err := json.Marshal(*task)
 	if err != nil {
 		return err
 	}
