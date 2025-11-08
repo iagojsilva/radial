@@ -63,6 +63,16 @@ type Task struct {
 	UpdatedAt   time.Time `json:"updatedAt"`
 }
 
+func NewRawTask(id int, description, status string, createdAt, updatedAt time.Time) Task {
+	return Task{
+		ID:          id,
+		Description: description,
+		Status:      status,
+		CreatedAt:   createdAt,
+		UpdatedAt:   updatedAt,
+	}
+}
+
 func NewTask(id int, description string) *Task {
 	return &Task{
 		ID:          id,

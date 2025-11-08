@@ -2,6 +2,8 @@ package db
 
 import (
 	"database/sql"
+	"fmt"
+	"time"
 
 	_ "github.com/mattn/go-sqlite3"
 	t "task-cli/internal/task"
@@ -10,18 +12,54 @@ import (
 
 type SQLiteDB struct {
 	filepath string
-	db       sql.DB
+	db       *sql.DB
 	tasks    []t.Task
 }
 
+const createTasksTableStmt = `
+   CREATE TABLE IF NOT EXISTS tasks ( 
+     id          SERIAL PRIMARY KEY, 
+     description VARCHAR(40) NOT NULL, 
+     status      VARCHAR(40) NOT NULL, 
+     createdAt   TIMESTAMP NOT NULL,
+     updatedAt   TIMESTAMP NOT NULL 
+ )`
+
+const GetAllTasksStmt = "SELECT * FROM tasks"
+
 func NewSQLiteDB(filepath string) *SQLiteDB {
-	_, err := sql.Open("sqlite3", filepath)
+	db, err := sql.Open("sqlite3", filepath)
 	util.CheckError(err)
 
 	// Create table if not exists
+	_, err = db.Exec(createTasksTableStmt)
+	util.CheckError(err)
 
-	// Get all tasks and populate, tasks
-	return nil
+	// Get all tasks and populate tasks variable
+	tasks := []t.Task{}
+	rows, err := db.Query(GetAllTasksStmt)
+	defer rows.Close()
+
+	for rows.Next() {
+		var id int
+		var description string
+		var status string
+		var createdAt time.Time
+		var updatedAt time.Time
+
+		err = rows.Scan(&id, &description, &status, &createdAt, &updatedAt)
+		util.CheckError(err)
+		fmt.Println(id, description, status, createdAt, updatedAt)
+		task := t.NewRawTask(id, description, status, createdAt, updatedAt)
+		tasks = append(tasks, task)
+	}
+
+	util.CheckError(err)
+	return &SQLiteDB{
+		filepath,
+		db,
+		tasks,
+	}
 }
 
 func (sql *SQLiteDB) SaveIO(tasks []t.Task) error {
