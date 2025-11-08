@@ -2,7 +2,7 @@ package db
 
 import (
 	"database/sql"
-	"fmt"
+	// "fmt"
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -18,14 +18,13 @@ type SQLiteDB struct {
 
 const createTasksTableStmt = `
    CREATE TABLE IF NOT EXISTS tasks ( 
-     id          SERIAL PRIMARY KEY, 
      description VARCHAR(40) NOT NULL, 
      status      VARCHAR(40) NOT NULL, 
      createdAt   TIMESTAMP NOT NULL,
      updatedAt   TIMESTAMP NOT NULL 
  )`
 
-const GetAllTasksStmt = "SELECT * FROM tasks"
+const GetAllTasksStmt = "SELECT rowid, description, status, createdAt, updatedAt FROM tasks"
 
 func NewSQLiteDB(filepath string) *SQLiteDB {
 	db, err := sql.Open("sqlite3", filepath)
@@ -49,7 +48,7 @@ func NewSQLiteDB(filepath string) *SQLiteDB {
 
 		err = rows.Scan(&id, &description, &status, &createdAt, &updatedAt)
 		util.CheckError(err)
-		fmt.Println(id, description, status, createdAt, updatedAt)
+		// fmt.Println(id, description, status, createdAt, updatedAt)
 		task := t.NewRawTask(id, description, status, createdAt, updatedAt)
 		tasks = append(tasks, task)
 	}
@@ -71,6 +70,19 @@ func (sql *SQLiteDB) PutIO(id int, task t.Task) error {
 }
 
 func (sql *SQLiteDB) AddIO(description string) error {
+	tx, err := sql.db.Begin()
+	util.CheckError(err)
+
+	stmt, err := tx.Prepare("insert into tasks(description, status, createdAt, updatedAt) values(?, ?, ?, ?)")
+	util.CheckError(err)
+	defer stmt.Close()
+
+	_, err = stmt.Exec(description, t.STATUS_TODO, time.Now(), time.Now())
+	util.CheckError(err)
+
+	err = tx.Commit()
+	util.CheckError(err)
+
 	return nil
 }
 func (sql *SQLiteDB) DeleteIO(id int) error {
