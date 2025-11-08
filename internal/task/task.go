@@ -12,6 +12,7 @@ type TaskDB interface {
 	DeleteIO(id int) error
 	GetIO(id int) (*Task, bool, error)
 	GetAllIO() ([]Task, error)
+	Close()
 }
 
 type TaskService struct {

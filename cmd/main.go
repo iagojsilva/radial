@@ -28,8 +28,9 @@ func main() {
 		return
 	}
 
-	db := db.NewFileDB("tasks.json")
-	// db := db.NewSQLiteDB("tasks.db")
+	// db := db.NewFileDB("tasks.json")
+	db := db.NewSQLiteDB("tasks.db")
+	defer db.Close()
 
 	taskService := t.NewTaskService(db)
 

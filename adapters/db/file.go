@@ -111,3 +111,7 @@ func (f *FileDB) GetIO(id int) (*t.Task, bool, error) {
 func (f *FileDB) GetAllIO() ([]t.Task, error) {
 	return f.tasks, nil
 }
+
+func (f *FileDB) Close() {
+	f.file.Close()
+}

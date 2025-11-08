@@ -70,7 +70,7 @@ func (sql *SQLiteDB) PutIO(id int, task t.Task) error {
 	return nil
 }
 
-func (sql *SQLiteDB) AddIO(task t.Task) error {
+func (sql *SQLiteDB) AddIO(description string) error {
 	return nil
 }
 func (sql *SQLiteDB) DeleteIO(id int) error {
