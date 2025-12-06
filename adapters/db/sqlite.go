@@ -25,6 +25,8 @@ const createTasksTableStmt = `
  )`
 
 const GetAllTasksStmt = "SELECT rowid, description, status, createdAt, updatedAt FROM tasks"
+const DeleteOneTaskStmt = "DELETE FROM tasks WHERE rowid = ?"
+const InsertOneTaskStmt = "INSERT INTO tasks(description, status, createdAt, updatedAt) values(?, ?, ?, ?)"
 
 func NewSQLiteDB(filepath string) *SQLiteDB {
 	db, err := sql.Open("sqlite3", filepath)
@@ -73,7 +75,7 @@ func (sql *SQLiteDB) AddIO(description string) error {
 	tx, err := sql.db.Begin()
 	util.CheckError(err)
 
-	stmt, err := tx.Prepare("insert into tasks(description, status, createdAt, updatedAt) values(?, ?, ?, ?)")
+	stmt, err := tx.Prepare(InsertOneTaskStmt)
 	util.CheckError(err)
 	defer stmt.Close()
 
@@ -86,6 +88,19 @@ func (sql *SQLiteDB) AddIO(description string) error {
 	return nil
 }
 func (sql *SQLiteDB) DeleteIO(id int) error {
+	tx, err := sql.db.Begin()
+	util.CheckError(err)
+
+	stmt, err := tx.Prepare(DeleteOneTaskStmt)
+	util.CheckError(err)
+	defer stmt.Close()
+
+	_, err = stmt.Exec(id)
+	util.CheckError(err)
+
+	err = tx.Commit()
+	util.CheckError(err)
+
 	return nil
 }
 func (sql *SQLiteDB) GetIO(id int) (*t.Task, bool, error) {
