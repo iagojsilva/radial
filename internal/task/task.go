@@ -8,7 +8,7 @@ import (
 type TaskDB interface {
 	SaveIO(tasks []Task) error
 	AddIO(description string) error
-	PutIO(id int, task Task) error
+	UpdateIO(id int, description, status *string) error
 	DeleteIO(id int) error
 	GetIO(id int) (*Task, bool, error)
 	GetAllIO() ([]Task, error)
@@ -34,9 +34,9 @@ func (ts *TaskService) Add(description string) error {
 	return ts.AddIO(description)
 }
 
-func (ts *TaskService) Put(id int, task Task) error {
+func (ts *TaskService) Update(id int, description, status *string) error {
 	fmt.Printf("Replacing task with ID: %d\n", id)
-	return ts.PutIO(id, task)
+	return ts.UpdateIO(id, description, status)
 }
 
 func (ts *TaskService) Delete(id int) error {
@@ -115,7 +115,7 @@ func UpdateTaskDescription(task Task, description string) Task {
 
 type Status = string
 
-const (
+var (
 	STATUS_TODO        = "todo"
 	STATUS_DONE        = "done"
 	STATUS_IN_PROGRESS = "in-progress"
