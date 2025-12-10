@@ -2,7 +2,8 @@ package db
 
 import (
 	"database/sql"
-	// "fmt"
+	"errors"
+	"fmt"
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -27,7 +28,6 @@ const createTasksTableStmt = `
 const GetAllTasksStmt = "SELECT rowid, description, status, createdAt, updatedAt FROM tasks"
 const DeleteOneTaskStmt = "DELETE FROM tasks WHERE rowid = ?"
 const InsertOneTaskStmt = "INSERT INTO tasks(description, status, createdAt, updatedAt) values(?, ?, ?, ?)"
-const UpdateOneTaskStmt = "UPDATE tasks SET description = ?, updatedAt = ? WHERE rowid = ?"
 
 func NewSQLiteDB(filepath string) *SQLiteDB {
 	db, err := sql.Open("sqlite3", filepath)
@@ -69,7 +69,22 @@ func (sql *SQLiteDB) SaveIO(tasks []t.Task) error {
 }
 
 func (sql *SQLiteDB) UpdateIO(id int, description, status *string) error {
-	_, err := sql.db.Exec(UpdateOneTaskStmt, &description, time.Now(), id)
+	// TODO: Refactor this into a query builder
+	UpdateOneTaskStmt := "UPDATE tasks SET "
+	if status == nil && description == nil {
+		return errors.New("Both descriptions and status can't be nil")
+	}
+	if description != nil {
+		UpdateOneTaskStmt += fmt.Sprintf("description = '%s', ", *description)
+	}
+	if status != nil {
+		UpdateOneTaskStmt += fmt.Sprintf("status = '%s', ", *status)
+	}
+	// TODO: .Unix is adding +3 to the hours
+	UpdateOneTaskStmt += fmt.Sprintf("updatedAt = %d ", time.Now().Unix())
+	UpdateOneTaskStmt += fmt.Sprintf("WHERE rowid = %d", id)
+
+	_, err := sql.db.Exec(UpdateOneTaskStmt)
 	util.CheckError(err)
 
 	return nil
