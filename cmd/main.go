@@ -109,9 +109,27 @@ func main() {
 		}
 		taskss, err := taskService.GetAll()
 		util.CheckError(err)
-		t.ListTasks(taskss, status)
+		ListTasks(taskss, status)
 	default:
 		fmt.Printf("Command not implemented: %s\n", command)
 	}
 
+}
+
+func ListTasks(tasks []t.Task, status t.Status) {
+	higher := 0
+	for _, task := range tasks {
+		if size := len(task.Description); size > higher {
+			higher = size
+		}
+	}
+
+	for _, task := range tasks {
+		if status == "" {
+			fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
+		}
+		if task.Status == status {
+			fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
+		}
+	}
 }

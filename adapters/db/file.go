@@ -76,7 +76,7 @@ func (f *FileDB) PutIO(id int, task t.Task) error {
 }
 
 func (f *FileDB) AddIO(description string) error {
-	id := t.GetLastID(f.tasks) + 1
+	id := getLastID(f.tasks) + 1
 	task := t.NewTask(id, description)
 	rawTask, err := json.Marshal(*task)
 	if err != nil {
@@ -114,4 +114,11 @@ func (f *FileDB) GetAllIO() ([]t.Task, error) {
 
 func (f *FileDB) Close() {
 	f.file.Close()
+}
+
+func getLastID(tasks []t.Task) int {
+	if len(tasks) == 0 {
+		return 0
+	}
+	return tasks[len(tasks)-1].ID
 }

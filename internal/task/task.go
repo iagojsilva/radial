@@ -83,36 +83,6 @@ func NewTask(id int, description string) *Task {
 	}
 }
 
-func ListTasks(tasks []Task, status Status) {
-	higher := 0
-	for _, task := range tasks {
-		if size := len(task.Description); size > higher {
-			higher = size
-		}
-	}
-
-	for _, task := range tasks {
-		if status == "" {
-			fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
-		}
-		if task.Status == status {
-			fmt.Printf("%d  | %s | %s | %s | %s\n", task.ID, task.Description, task.Status, task.CreatedAt, task.UpdatedAt)
-		}
-	}
-}
-
-func UpdateTaskStatus(task Task, status Status) Task {
-	task.Status = status
-	task.UpdatedAt = time.Now()
-	return task
-}
-
-func UpdateTaskDescription(task Task, description string) Task {
-	task.Description = description
-	task.UpdatedAt = time.Now()
-	return task
-}
-
 type Status = string
 
 var (
@@ -126,11 +96,4 @@ func ValidateStatus(status Status) error {
 		return fmt.Errorf("Status: %s, is not valid", status)
 	}
 	return nil
-}
-
-func GetLastID(tasks []Task) int {
-	if len(tasks) == 0 {
-		return 0
-	}
-	return tasks[len(tasks)-1].ID
 }
