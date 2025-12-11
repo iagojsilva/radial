@@ -1,5 +1,9 @@
 build: 
 	go build ./cmd/main.go
+
+serve: build
+	./main serve 9999
+
 add: build
 	./main add "Buy Groceries" 
 	./main add "Do Homework" 

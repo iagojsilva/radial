@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "serve-frontend": "nx serve radial",
-    "serve-backend": "cd apps/radial-api && make list"
+    "serve-backend": "cd apps/radial-api && make serve"
   },
   "private": true,
   "dependencies": {
