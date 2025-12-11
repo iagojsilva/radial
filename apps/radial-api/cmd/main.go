@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"task-cli/adapters/db"
+	s "task-cli/internal/server"
 	t "task-cli/internal/task"
 	"task-cli/util"
 )
@@ -19,6 +20,7 @@ const (
 	COMMAND_MARK_IN_PROGRESS = "mark-in-progress"
 	COMMAND_MARK_DONE        = "mark-done"
 	COMMAND_LIST             = "list"
+	COMMAND_SERVE            = "serve"
 )
 
 func main() {
@@ -110,6 +112,17 @@ func main() {
 		taskss, err := taskService.GetAll()
 		util.CheckError(err)
 		ListTasks(taskss, status)
+	case COMMAND_SERVE:
+		if argl := len(args); argl != 1 {
+			fmt.Printf("ERROR: expected exactly 1 argument, got %d\n", argl)
+			os.Exit(1)
+		}
+		port, err := strconv.Atoi(args[0])
+		util.CheckError(err)
+
+		err = s.Serve(port)
+		util.CheckError(err)
+
 	default:
 		fmt.Printf("Command not implemented: %s\n", command)
 	}
