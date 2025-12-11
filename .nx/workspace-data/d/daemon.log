@@ -1,0 +1,183 @@
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.139Z - Started listening on: /tmp/b3f3f1a4e050a05b9b71/d.sock
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.140Z - [WATCHER]: Subscribed to changes within: /home/iagoo/programming/task-cli (native)
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.141Z - [NX-CONSOLE]: Pulling latest Nx (latest) to check console status...
+Fetching nx...
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.239Z - Established a connection. Number of open connections: 1
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.273Z - Established a connection. Number of open connections: 2
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.276Z - Closed a connection. Number of open connections: 1
+Time for 'plugin worker 17227 code loading' 6.605702000000001
+Time for 'plugin worker 17228 code loading' 6.339912999999999
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.288Z - Received raw message of length 32
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.289Z - Received json message of type GET_NX_CONSOLE_STATUS
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.289Z - Serializing response for GET_NX_CONSOLE_STATUS message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.290Z - Responding to GET_NX_CONSOLE_STATUS message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.290Z - [REQUEST]: Responding to the client. handleGetNxConsoleStatus
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.290Z - Done responding to the client handleGetNxConsoleStatus
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.290Z - Handled json message GET_NX_CONSOLE_STATUS. Handling time: 0. Response time: 1.
+Time for 'plugin worker 17235 code loading' 6.570580000000003
+Time for 'plugin worker 17229 code loading' 6.440123999999997
+Time for 'plugin worker 17247 code loading' 6.431008000000002
+Time for 'plugin worker 17248 code loading' 6.076204999999998
+Time for 'plugin worker 17265 code loading' 6.596114
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.383Z - Received raw message of length 32
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.383Z - Received json message of type REQUEST_PROJECT_GRAPH
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.383Z - [REQUEST]: Client Request for Project Graph Received
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.514Z - Time taken for 'Load Nx Plugin: /home/iagoo/programming/task-cli/node_modules/nx/src/plugins/package-json' 272.74114699999996ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.515Z - Time taken for 'Load Nx Plugin: /home/iagoo/programming/task-cli/node_modules/nx/src/plugins/project-json/build-nodes/project-json' 273.25723500000004ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.563Z - Time taken for 'loadDefaultNxPlugins' 322.3311759999999ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.640Z - Time taken for 'Load Nx Plugin: @nx/jest/plugin' 397.64075099999997ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.673Z - Time taken for 'Load Nx Plugin: @nx/rspack/plugin' 430.712454ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.682Z - Time taken for 'Load Nx Plugin: @nx/angular/plugin' 440.27414600000003ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.729Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.729Z - [REQUEST]: 
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.729Z - [REQUEST]: 
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.734Z - Reusing in-memory cached project graph because no files changed.
+Time for '@nx/angular/plugin:createNodes' 0.9070540000000165
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.743Z - Time taken for 'loadSpecifiedNxPlugins' 487.08719499999995ms
+Time for 'nx/core/package-json:createNodes' 1.1491499999999633
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.745Z - Established a connection. Number of open connections: 2
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.745Z - Established a connection. Number of open connections: 3
+Time for 'nx/core/project-json:createNodes' 1.893461000000002
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.746Z - Closed a connection. Number of open connections: 2
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.746Z - Established a connection. Number of open connections: 3
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.750Z - Established a connection. Number of open connections: 4
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.750Z - Closed a connection. Number of open connections: 3
+Time for 'nx/js/dependencies-and-lockfile:createNodes' 32.778458
+Time for 'daemon-message-serialization-HASH_MULTI_GLOB' 0.17298300000004474
+Time for 'daemon-message-serialization-GLOB' 0.0853589999999258
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.861Z - Received raw message of length 73
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.861Z - Received json message of type GLOB
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.861Z - Serializing response for GLOB message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.862Z - Responding to GLOB message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.862Z - [REQUEST]: Responding to the client. handleGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.862Z - Done responding to the client handleGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.862Z - Handled json message GLOB. Handling time: 0. Response time: 1.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.862Z - Received raw message of length 62
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.863Z - Received json message of type HASH_MULTI_GLOB
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.863Z - Serializing response for HASH_GLOB message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.863Z - Responding to HASH_GLOB message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.863Z - [REQUEST]: Responding to the client. handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.863Z - Done responding to the client handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.863Z - Handled json message HASH_GLOB. Handling time: 0. Response time: 0.
+Time for 'GLOB round trip' 3.6445549999999685
+Time for 'deserialize daemon response - GLOB' 0.1409840000000031
+Time for 'daemon-message-serialization-HASH_MULTI_GLOB' 0.020661000000018248
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.864Z - Received raw message of length 207
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.864Z - Received json message of type HASH_MULTI_GLOB
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.865Z - Serializing response for HASH_GLOB message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.865Z - Responding to HASH_GLOB message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.865Z - [REQUEST]: Responding to the client. handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.865Z - Done responding to the client handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:28.865Z - Handled json message HASH_GLOB. Handling time: 1. Response time: 0.
+Time for 'HASH_MULTI_GLOB round trip' 1.7152109999999539
+Time for 'deserialize daemon response - HASH_MULTI_GLOB' 0.024966000000063104
+Time for '@nx/jest/plugin:createNodes' 632.520541
+Time for 'HASH_MULTI_GLOB round trip' 4.655879000000027
+Time for 'deserialize daemon response - HASH_MULTI_GLOB' 0.056804000000056476
+(node:17248) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Time for '@nx/eslint/plugin:createNodes' 894.8474959999999
+(node:17265) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Time for '@nx/rspack/plugin:createNodes' 1173.3608720000002
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:29.934Z - Time taken for 'build-project-configs' 1185.280958ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:29.937Z - Time taken for '@nx/rspack/plugin:createDependencies' 5.685807999999952ms
+Time for 'build typescript dependencies' 7.7740020000001095
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.015Z - [SYNC]: collect registered sync generators
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.019Z - Wrote project graph cache to /home/iagoo/programming/task-cli/.nx/workspace-data/project-graph.json
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.020Z - Serializing response for REQUEST_PROJECT_GRAPH message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.020Z - Responding to REQUEST_PROJECT_GRAPH message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.020Z - [REQUEST]: Responding to the client. project-graph
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.020Z - Time taken for 'total for creating and serializing project graph' 1636.695009ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.021Z - Done responding to the client project-graph
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.021Z - Handled json message REQUEST_PROJECT_GRAPH. Handling time: 1637. Response time: 1.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.026Z - Received raw message of length 1389
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - Received json message of type PRE_TASKS_EXECUTION
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - Serializing response for PRE_TASKS_EXECUTION message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - Responding to PRE_TASKS_EXECUTION message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - Done responding to the client handleRunPreTasksExecution
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - Handled json message PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.027Z - Time taken for 'preTasksExecution' 0.5019119999999475ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.050Z - Received raw message of length 6431
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.051Z - Received json message of type HASH_TASKS
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.051Z - Reusing in-memory cached project graph because no files changed.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.054Z - Wrote project graph cache to /home/iagoo/programming/task-cli/.nx/workspace-data/project-graph.json
+DEBUG nx::native::tasks::hash_planner: get_plans_internal COMPLETED in 3.301349ms - processed 1 tasks (setup: 3.038383ms, parallel_planning: 260.381µs)
+DEBUG nx::native::tasks::hashers::hash_workspace_files: Hashing workspace fileset{cache_key="nx.json,.gitignore,.nxignore"}: Adding "8258185765587847253" (".gitignore") to hash
+DEBUG nx::native::tasks::hashers::hash_workspace_files: Hashing workspace fileset{cache_key="nx.json,.gitignore,.nxignore"}: Adding "9422493703246373116" ("nx.json") to hash
+DEBUG nx::native::tasks::hashers::hash_workspace_files: Hashing workspace fileset{cache_key="nx.json,.gitignore,.nxignore"}: Hash Value: "8493955853732778238"
+DEBUG nx::native::tasks::task_hasher: hash_plans COMPLETED in 2.115705ms - processed 1 plans (setup: 252.166µs, hashing: 1.862556ms, assembly: 693.476µs)
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.066Z - Serializing response for HASH_TASKS message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.066Z - Responding to HASH_TASKS message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.066Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.066Z - Done responding to the client handleHashTasks
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.066Z - Handled json message HASH_TASKS. Handling time: 15. Response time: 0.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.066Z - Time taken for 'write cache' 3.2937040000001616ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.073Z - Received raw message of length 87
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.073Z - Received json message of type GET_ESTIMATED_TASK_TIMINGS
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.074Z - Serializing response for GET_ESTIMATED_TASK_TIMINGS message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.074Z - Responding to GET_ESTIMATED_TASK_TIMINGS message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.074Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.074Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:30.074Z - Handled json message GET_ESTIMATED_TASK_TIMINGS. Handling time: 0. Response time: 0.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:32.659Z - [NX-CONSOLE]: Successfully pulled latest Nx to /tmp/tmp-17160-DvFwzAfqgn0C
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:32.734Z - [NX-CONSOLE]: Using local implementation (NX_USE_LOCAL=true or inner call)
+DEBUG nx::native::ide::install: Detected editor: Unknown
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:32.734Z - [NX-CONSOLE]: Console status check completed, shouldPrompt: false
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.290Z - [WATCHER]: 0 file(s) created or restored, 0 file(s) modified, 0 file(s) deleted
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.391Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.391Z - [REQUEST]: 
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.391Z - [REQUEST]: 
+Time for '@nx/angular/plugin:createNodes' 0.3869619999995848
+Time for 'daemon-message-serialization-GLOB' 0.007264999999279098
+Time for 'daemon-message-serialization-HASH_MULTI_GLOB' 0.013694000000214146
+Time for 'nx/core/package-json:createNodes' 0.26687500000025466
+Time for 'nx/core/project-json:createNodes' 0.15860799999973096
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.397Z - Received raw message of length 73
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.397Z - Received json message of type GLOB
+Time for '@nx/rspack/plugin:createNodes' 1.666400000000067
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - Serializing response for GLOB message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - Responding to GLOB message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - [REQUEST]: Responding to the client. handleGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - Done responding to the client handleGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - Handled json message GLOB. Handling time: 1. Response time: 0.
+Time for 'GLOB round trip' 2.684323000000404
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - Received raw message of length 62
+Time for 'deserialize daemon response - GLOB' 0.022054000000025553
+Time for 'daemon-message-serialization-HASH_MULTI_GLOB' 0.011234999999942374
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.398Z - Received json message of type HASH_MULTI_GLOB
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.399Z - Serializing response for HASH_GLOB message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.399Z - Responding to HASH_GLOB message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.399Z - [REQUEST]: Responding to the client. handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.399Z - Done responding to the client handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.399Z - Handled json message HASH_GLOB. Handling time: 1. Response time: 0.
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.399Z - Time taken for 'hash changed files from watcher' 0.04268000000047323ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.400Z - Received raw message of length 207
+Time for '@nx/jest/plugin:createNodes' 4.062858000000233
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.400Z - Received json message of type HASH_MULTI_GLOB
+Time for 'HASH_MULTI_GLOB round trip' 3.271939000000202
+Time for 'deserialize daemon response - HASH_MULTI_GLOB' 0.02361399999972491
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.401Z - Serializing response for HASH_GLOB message in json mode
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.401Z - Responding to HASH_GLOB message
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.401Z - [REQUEST]: Responding to the client. handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.401Z - Done responding to the client handleHashMultiGlob
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.401Z - Handled json message HASH_GLOB. Handling time: 1. Response time: 0.
+Time for '@nx/eslint/plugin:createNodes' 6.382494999999835
+Time for 'HASH_MULTI_GLOB round trip' 2.628893000000062
+Time for 'deserialize daemon response - HASH_MULTI_GLOB' 0.03143999999974767
+Time for 'nx/js/dependencies-and-lockfile:createNodes' 8.382751000000098
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.415Z - Time taken for 'build-project-configs' 15.848691999999573ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.418Z - Time taken for '@nx/rspack/plugin:createDependencies' 5.758796000000075ms
+Time for 'build typescript dependencies' 0.02915800000027957
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.440Z - [SYNC]: collect registered sync generators
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.440Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.440Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:34.440Z - Time taken for 'total execution time for createProjectGraph()' 27.734394000000066ms
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:47.229Z - Closed a connection. Number of open connections: 2
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:55.408Z - Closed a connection. Number of open connections: 1
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:55.408Z - Closed a connection. Number of open connections: 0
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:55.408Z - [WATCHER]: Stopping the watcher for /home/iagoo/programming/task-cli (sources)
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:55.408Z - [WATCHER]: Stopping the watcher for /home/iagoo/programming/task-cli (outputs)
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:55.409Z - [NX-CONSOLE]: Cleaning up latest Nx installation from /tmp/tmp-17160-DvFwzAfqgn0C
+[NX v22.2.1 Daemon Server] - 2025-12-11T22:03:55.410Z - Server stopped because: "this process is no longer the current daemon (native)"
