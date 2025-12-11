@@ -7,8 +7,8 @@ import (
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
-	t "task-cli/internal/task"
-	"task-cli/util"
+	t "radial/internal/task"
+	"radial/util"
 )
 
 type SQLiteDB struct {

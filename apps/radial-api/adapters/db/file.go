@@ -6,8 +6,8 @@ import (
 	"io"
 	"os"
 
-	t "task-cli/internal/task"
-	"task-cli/util"
+	t "radial/internal/task"
+	"radial/util"
 )
 
 const filename = "tasks.json"

@@ -1,4 +1,4 @@
-module task-cli
+module radial
 
 go 1.25.1
 

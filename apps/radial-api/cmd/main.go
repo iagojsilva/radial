@@ -5,10 +5,10 @@ import (
 	"os"
 	"strconv"
 
-	"task-cli/adapters/db"
-	s "task-cli/internal/server"
-	t "task-cli/internal/task"
-	"task-cli/util"
+	"radial/adapters/db"
+	s "radial/internal/server"
+	t "radial/internal/task"
+	"radial/util"
 )
 
 const (
