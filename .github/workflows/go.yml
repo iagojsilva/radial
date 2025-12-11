@@ -21,11 +21,12 @@ jobs:
       with:
         go-version: '1.25'
 
-    - name: Enter go project
-      run: cd apps/radial-api
-
     - name: Build
-      run: go build -v ./...
+      run: |
+        cd apps/radial-api
+        go build -v ./...
 
     - name: Test
-      run: go test -v ./...
+      run: |
+        cd apps/radial-api
+        go test -v ./...
