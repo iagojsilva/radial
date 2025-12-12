@@ -2,7 +2,7 @@ build:
 	go build ./cmd/main.go
 
 serve: build
-	./main serve 9999
+	./main serve 6969
 
 add: build
 	./main add "Buy Groceries" 
