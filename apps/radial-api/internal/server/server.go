@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/gin-contrib/cors"
 	t "radial/internal/task"
 )
 
@@ -68,6 +69,7 @@ func Serve(port int, handlers []Handler) error {
 
 	// Create a Gin router with default middleware (logger and recovery)
 	router := gin.Default()
+	router.Use(cors.Default()) // All origins allowed by default
 
 	for _, handler := range handlers {
 		router.GET(handler.Route, handler.HandlerFunc)
