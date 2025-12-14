@@ -1,3 +1,8 @@
 import { Route } from '@angular/router';
 
-export const appRoutes: Route[] = [];
+import { TasksPage } from "./pages/tasks/tasks-page";
+
+export const appRoutes: Route[] = [
+    { path: "", redirectTo: "tasks", pathMatch: "full" },
+    { path: "tasks", component: TasksPage }
+];
