@@ -120,7 +120,9 @@ func main() {
 		port, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 
-		err = s.Serve(port)
+		endpoints := s.MakeTasksEndpoints(taskService)
+
+		err = s.Serve(port, endpoints)
 		util.CheckError(err)
 
 	default:
