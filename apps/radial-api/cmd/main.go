@@ -30,6 +30,7 @@ func main() {
 		return
 	}
 
+	//TODO: File db is not compiling
 	// db := db.NewFileDB("tasks.json")
 	db := db.NewSQLiteDB("tasks.db")
 	defer db.Close()
@@ -120,7 +121,7 @@ func main() {
 		port, err := strconv.Atoi(args[0])
 		util.CheckError(err)
 
-		endpoints := s.MakeTasksEndpoints(taskService)
+		endpoints := s.MakeTasksHandlers(taskService)
 
 		err = s.Serve(port, endpoints)
 		util.CheckError(err)

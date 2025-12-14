@@ -22,11 +22,11 @@ func NewHandler(route, method string, handlerFunc gin.HandlerFunc) Handler {
 	}
 }
 
-func MakeTasksEndpoints(taskService *t.TaskService) []Handler {
+func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 	handlers := []Handler{}
 
-	// Read Task
-	readTaskFunc := func(c *gin.Context) {
+	// Get one task handler
+	getOneTaskFunc := func(c *gin.Context) {
 		rawID := c.Param("id")
 		id, err := strconv.Atoi(rawID)
 		if err != nil {
@@ -45,9 +45,9 @@ func MakeTasksEndpoints(taskService *t.TaskService) []Handler {
 		}
 		c.JSON(200, task)
 	}
-	readTaskHandler := NewHandler("/tasks/:id", "GET", readTaskFunc)
+	getOneTaskHandler := NewHandler("/tasks/:id", "GET", getOneTaskFunc)
 
-	handlers = append(handlers, readTaskHandler)
+	handlers = append(handlers, getOneTaskHandler)
 	return handlers
 }
 
