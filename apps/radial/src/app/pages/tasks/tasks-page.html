@@ -1,1 +1,5 @@
-hello world
+<ul>
+@for (task of tasks(); track task.id) {
+  <li>{{ task.description }} </li>
+}
+</ul>
