@@ -46,8 +46,20 @@ func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 		c.JSON(200, task)
 	}
 	getOneTaskHandler := NewHandler("/tasks/:id", "GET", getOneTaskFunc)
-
 	handlers = append(handlers, getOneTaskHandler)
+
+	// Get all tasks handler
+	getAllTasksFunc := func(c *gin.Context) {
+		tasks, err := taskService.GetAll()
+		if err != nil {
+			c.JSON(400, gin.H{"error": err.Error()})
+			return
+		}
+		c.JSON(200, tasks)
+	}
+	getAllTasksHandler := NewHandler("/tasks", "GET", getAllTasksFunc)
+
+	handlers = append(handlers, getAllTasksHandler)
 	return handlers
 }
 
