@@ -26,6 +26,7 @@ const createTasksTableStmt = `
  )`
 
 const GetAllTasksStmt = "SELECT rowid, description, status, createdAt, updatedAt FROM tasks"
+const GetOneTaskStmt = "SELECT rowid, description, status, createdAt, updatedAt FROM tasks WHERE rowid = ?"
 const DeleteOneTaskStmt = "DELETE FROM tasks WHERE rowid = ?"
 const InsertOneTaskStmt = "INSERT INTO tasks(description, status, createdAt, updatedAt) values(?, ?, ?, ?)"
 
@@ -123,7 +124,26 @@ func (sql *SQLiteDB) DeleteIO(id int) error {
 	return nil
 }
 func (sql *SQLiteDB) GetIO(id int) (*t.Task, bool, error) {
-	return nil, false, nil
+	stmt, err := sql.db.Prepare(GetOneTaskStmt)
+	if err != nil {
+		return nil, false, err
+	}
+	defer stmt.Close()
+
+	var rowid int
+	var description string
+	var status string
+	var createdAt time.Time
+	var updatedAt time.Time
+
+	err = stmt.QueryRow(fmt.Sprintf("%d", id)).Scan(&rowid, &description, &status, &createdAt, &updatedAt)
+	if err != nil {
+		return nil, false, err
+	}
+
+	task := t.NewRawTask(rowid, description, status, createdAt, updatedAt)
+
+	return &task, true, nil
 }
 func (sql *SQLiteDB) GetAllIO() ([]t.Task, error) {
 	return sql.tasks, nil
