@@ -1,10 +1,13 @@
 <div class="task-container">
+<p> Create a task: <input [formControl]="descriptionControl" /></p>
+<button (click)="onSubmit()"> + </button>
+input: {{ descriptionControl.value }}
 @for (status of statuses(); track status) {
     <div [class]="status">
         <h2> {{ status }} </h2>
         @for (task of tasks(); track task.id) {
             @if (task.status === status) {
-                <p>{{ task.description }} </p>
+                <input  [value]="task.description"/>
             }
         }
     </div>
