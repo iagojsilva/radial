@@ -6,9 +6,61 @@
   "sourceRoot": "apps/radial/src",
   "tags": [],
   "targets": {
-    "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
-      "options": {
+      "build": {
+          "executor": "@angular-devkit/build-angular:browser-esbuild",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+              "outputPath": "dist/radial",
+              "index": "./apps/radial/src/index.html",
+              "main": "./apps/radial/src/main.ts",
+              "polyfills": ["zone.js"],
+              "tsConfig": "./apps/radial/tsconfig.app.json",
+              "assets": ["./apps/radial/src/favicon.ico", "./apps/radial/src/assets"],
+              "styles": ["./apps/radial/src/styles.scss"],
+              "scripts": []
+          },
+          "configurations": {
+              "production": {
+                  "budgets": [
+                      {
+                          "type": "initial",
+                          "maximumWarning": "500kb",
+                          "maximumError": "1mb"
+                      },
+                      {
+                          "type": "anyComponentStyle",
+                          "maximumWarning": "2kb",
+                          "maximumError": "4kb"
+                      }
+                  ],
+                  "outputHashing": "all"
+              },
+              "development": {
+                  "buildOptimizer": false,
+                  "optimization": false,
+                  "vendorChunk": true,
+                  "extractLicenses": false,
+                  "sourceMap": true,
+                  "namedChunks": true
+              }
+          },
+          "defaultConfiguration": "production"
+      },
+      "serve": {
+          "executor": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+              "production": {
+                  "buildTarget": "radial:build:production"
+              },
+              "development": {
+                  "buildTarget": "radial:build:development"
+              }
+          },
+          "defaultConfiguration": "development"
+      },
+      "extract-i18n": {
+          "executor": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
         "buildTarget": "radial:build"
       }
     },
