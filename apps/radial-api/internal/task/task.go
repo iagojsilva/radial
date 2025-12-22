@@ -7,7 +7,7 @@ import (
 
 type TaskDB interface {
 	SaveIO(tasks []Task) error
-	AddIO(description string) error
+	AddIO(description string) (*Task, error)
 	UpdateIO(id int, description, status *string) error
 	DeleteIO(id int) error
 	GetIO(id int) (*Task, bool, error)
@@ -30,7 +30,7 @@ func (ts *TaskService) Save(tasks []Task) error {
 	return ts.SaveIO(tasks)
 }
 
-func (ts *TaskService) Add(description string) error {
+func (ts *TaskService) Add(description string) (*Task, error) {
 	return ts.AddIO(description)
 }
 
@@ -63,6 +63,7 @@ type Task struct {
 	UpdatedAt   time.Time `json:"updatedAt"`
 }
 
+// TODO: Check if this function is indeed needed
 func NewRawTask(id int, description, status string, createdAt, updatedAt time.Time) Task {
 	return Task{
 		ID:          id,

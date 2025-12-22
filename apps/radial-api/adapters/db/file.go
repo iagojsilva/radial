@@ -75,18 +75,18 @@ func (f *FileDB) PutIO(id int, task t.Task) error {
 	return err
 }
 
-func (f *FileDB) AddIO(description string) error {
+func (f *FileDB) AddIO(description string) (*t.Task, error) {
 	id := getLastID(f.tasks) + 1
 	task := t.NewTask(id, description)
 	rawTask, err := json.Marshal(*task)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	_, err = f.file.Write(append(rawTask, []byte("\n")...))
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return nil
+	return task, nil
 }
 func (f *FileDB) DeleteIO(id int) error {
 	tasks := []t.Task{}

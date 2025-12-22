@@ -69,7 +69,7 @@ func (sql *SQLiteDB) UpdateIO(id int, description, status *string) error {
 	return nil
 }
 
-func (sql *SQLiteDB) AddIO(description string) error {
+func (sql *SQLiteDB) AddIO(description string) (*t.Task, error) {
 	tx, err := sql.db.Begin()
 	util.CheckError(err)
 
@@ -77,13 +77,23 @@ func (sql *SQLiteDB) AddIO(description string) error {
 	util.CheckError(err)
 	defer stmt.Close()
 
-	_, err = stmt.Exec(description, t.STATUS_TODO, time.Now(), time.Now())
+	r, err := stmt.Exec(description, t.STATUS_TODO, time.Now(), time.Now())
 	util.CheckError(err)
 
 	err = tx.Commit()
 	util.CheckError(err)
 
-	return nil
+	taskID, err := r.LastInsertId()
+	util.CheckError(err)
+
+	// TODO: Avoid this get query - try sqlite returning stmt: https://sqlite.org/lang_returning.html
+	task, found, err := sql.GetIO(int(taskID))
+	util.CheckError(err)
+	if found {
+		return task, nil
+	}
+
+	return nil, err
 }
 func (sql *SQLiteDB) DeleteIO(id int) error {
 	tx, err := sql.db.Begin()
@@ -101,6 +111,8 @@ func (sql *SQLiteDB) DeleteIO(id int) error {
 
 	return nil
 }
+
+// TODO: Re-check if found is needed here
 func (sql *SQLiteDB) GetIO(id int) (*t.Task, bool, error) {
 	stmt, err := sql.db.Prepare(GetOneTaskStmt)
 	if err != nil {

@@ -1,13 +1,19 @@
 package server
 
 import (
+	"encoding/json"
 	"fmt"
+	"io"
 	"strconv"
 
-	"github.com/gin-gonic/gin"
 	"github.com/gin-contrib/cors"
+	"github.com/gin-gonic/gin"
 	t "radial/internal/task"
 )
+
+type TaskDescription struct {
+	Description string `json:"description"`
+}
 
 type Handler struct {
 	Route       string
@@ -15,6 +21,7 @@ type Handler struct {
 	HandlerFunc gin.HandlerFunc
 }
 
+// TODO: Refactor method to be enum
 func NewHandler(route, method string, handlerFunc gin.HandlerFunc) Handler {
 	return Handler{
 		Route:       route,
@@ -59,8 +66,34 @@ func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 		c.JSON(200, tasks)
 	}
 	getAllTasksHandler := NewHandler("/tasks", "GET", getAllTasksFunc)
-
 	handlers = append(handlers, getAllTasksHandler)
+
+	// Get all tasks handler
+	createOneTaskFunc := func(c *gin.Context) {
+		rawBody, err := io.ReadAll(c.Request.Body)
+		if err != nil {
+			c.JSON(500, gin.H{"error": err.Error()})
+			return
+		}
+
+		var taskDescription TaskDescription
+
+		err = json.Unmarshal(rawBody, &taskDescription)
+		if err != nil {
+			c.JSON(500, gin.H{"error": err.Error()})
+			return
+		}
+
+		task, err := taskService.Add(taskDescription.Description)
+		if err != nil {
+			c.JSON(500, gin.H{"error": err.Error()})
+			return
+		}
+		c.JSON(200, task)
+	}
+	createOneTaskHandler := NewHandler("/tasks", "POST", createOneTaskFunc)
+	handlers = append(handlers, createOneTaskHandler)
+
 	return handlers
 }
 
@@ -72,7 +105,14 @@ func Serve(port int, handlers []Handler) error {
 	router.Use(cors.Default()) // All origins allowed by default
 
 	for _, handler := range handlers {
-		router.GET(handler.Route, handler.HandlerFunc)
+		switch handler.Method {
+		case "GET":
+			router.GET(handler.Route, handler.HandlerFunc)
+		case "POST":
+			router.POST(handler.Route, handler.HandlerFunc)
+		default:
+			return fmt.Errorf("Method not implemented: %s\n", handler.Method)
+		}
 	}
 
 	// Start server on port 8080 (default)
