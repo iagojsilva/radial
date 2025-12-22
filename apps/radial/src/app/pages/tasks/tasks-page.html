@@ -1,5 +1,12 @@
-<ul>
-@for (task of tasks(); track task.id) {
-  <li>{{ task.description }} </li>
+<div class="task-container">
+@for (status of statuses(); track status) {
+    <div [class]="status">
+        <h2> {{ status }} </h2>
+        @for (task of tasks(); track task.id) {
+            @if (task.status === status) {
+                <p>{{ task.description }} </p>
+            }
+        }
+    </div>
 }
-</ul>
+</div>

@@ -1,6 +1,7 @@
-import { Component, inject, OnInit } from "@angular/core"
+import { Component, inject, OnInit, computed } from "@angular/core"
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TasksService } from "../../services/tasks.service"
+import { TasksService, Task } from "../../services/tasks.service"
+import { uniq } from "ramda"
 
 @Component({
     selector: "radial-tasks-page",
@@ -10,5 +11,7 @@ import { TasksService } from "../../services/tasks.service"
 })
 export class TasksPage {
     private _tasksService = inject(TasksService)
-    public tasks = toSignal(this._tasksService.GetAll())
+    public readonly tasks = toSignal(this._tasksService.GetAll())
+    public readonly statuses = computed(() => uniq(this.tasks()?.map(task => task.status) ??[]))
 }
+

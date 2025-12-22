@@ -2,12 +2,16 @@ import { Injectable, inject } from "@angular/core"
 import { HttpClient } from "@angular/common/http"
 import { Observable } from "rxjs"
 
-interface Task {
+export interface Task {
     id: number,
     description: string,
     status: string,
     createdAt: Date,
     updatedAt: Date,
+}
+
+interface CreatableTask {
+    description: string,
 }
 
 // TODO: Get from environment
@@ -24,5 +28,11 @@ export class TasksService {
         const GET_ALL_PATH = "/tasks"
         const FULL_URL = API_URL + GET_ALL_PATH
         return this._httpClient.get<Array<Task>>(FULL_URL)
+    }
+    public CreateTask(description: string): Observable<Task> {
+        const GET_ALL_PATH = "/tasks"
+        const FULL_URL = API_URL + GET_ALL_PATH
+        const creatableTask: CreatableTask = { description }
+        return this._httpClient.post<Task>(FULL_URL, creatableTask)
     }
 }

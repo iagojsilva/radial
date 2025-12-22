@@ -1,0 +1,12 @@
+:host {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 150px;
+}
+
+.tasks-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
