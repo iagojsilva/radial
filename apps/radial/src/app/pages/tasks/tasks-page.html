@@ -7,7 +7,7 @@ input: {{ newTaskControl.value }}
         <h2> {{ status }} </h2>
         @for (task of tasks(); track task.id) {
             @if (task.status === status) {
-                <input  [value]="task.description"/>
+                <input [formControl]="getTaskFormControl(task.id)" [value]="task.description"/>
             }
         }
     </div>

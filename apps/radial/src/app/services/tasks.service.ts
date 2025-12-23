@@ -56,6 +56,6 @@ export class TasksService {
         const GET_ALL_PATH = "/tasks/" + id
         const FULL_URL = API_URL + GET_ALL_PATH
         const creatableTask: UpdatableTask = { description: description ?? "", status: status ?? ""}
-        return this._httpClient.post<Task>(FULL_URL, creatableTask).pipe(tap(() => this._load()))
+        return this._httpClient.put<Task>(FULL_URL, creatableTask).pipe(tap(() => this._load()))
     }
 }
