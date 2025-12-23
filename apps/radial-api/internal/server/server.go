@@ -11,6 +11,11 @@ import (
 	t "radial/internal/task"
 )
 
+type UpdatableTask struct {
+	Description string `json:"description"`
+	Status      string `json:"status"`
+}
+
 type TaskDescription struct {
 	Description string `json:"description"`
 }
@@ -38,7 +43,7 @@ func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 		rawID := c.Param("id")
 		id, err := strconv.Atoi(rawID)
 		if err != nil {
-			c.JSON(400, gin.H{"error": err.Error()})
+			c.JSON(500, gin.H{"error": err.Error()})
 			return
 		}
 
@@ -68,7 +73,7 @@ func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 	getAllTasksHandler := NewHandler("/tasks", "GET", getAllTasksFunc)
 	handlers = append(handlers, getAllTasksHandler)
 
-	// Get all tasks handler
+	// Create one task handler
 	createOneTaskFunc := func(c *gin.Context) {
 		rawBody, err := io.ReadAll(c.Request.Body)
 		if err != nil {
@@ -91,8 +96,55 @@ func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 		}
 		c.JSON(200, task)
 	}
-	createOneTaskHandler := NewHandler("/tasks", "POST", createOneTaskFunc)
+	createOneTaskHandler := NewHandler("/tasks/:id", "POST", createOneTaskFunc)
 	handlers = append(handlers, createOneTaskHandler)
+
+	// update one task handler
+	updateOneTaskFunc := func(c *gin.Context) {
+		rawID := c.Param("id")
+		id, err := strconv.Atoi(rawID)
+		if err != nil {
+			c.JSON(400, gin.H{"error": err.Error()})
+			return
+		}
+		rawBody, err := io.ReadAll(c.Request.Body)
+		if err != nil {
+			c.JSON(500, gin.H{"error": err.Error()})
+			return
+		}
+
+		var updatableTask UpdatableTask
+
+		err = json.Unmarshal(rawBody, &updatableTask)
+		if err != nil {
+			c.JSON(400, gin.H{"error": "malformed entity: " + err.Error()})
+			return
+		}
+
+		var description *string
+		if updatableTask.Description != "" {
+			description = &updatableTask.Description
+		}
+
+		var status *string
+		if updatableTask.Status != "" {
+			if err = t.ValidateStatus(updatableTask.Status); err != nil {
+				c.JSON(400, gin.H{"error": "Status is not valid"})
+				return
+			}
+			status = &updatableTask.Status
+		}
+
+		err = taskService.Update(id, description, status)
+		if err != nil {
+			c.JSON(500, gin.H{"error": err.Error()})
+			return
+		}
+
+		c.JSON(200, gin.H{"error": nil})
+	}
+	updateOneTaskHandler := NewHandler("/tasks/:id", "PUT", updateOneTaskFunc)
+	handlers = append(handlers, updateOneTaskHandler)
 
 	return handlers
 }
@@ -110,6 +162,8 @@ func Serve(port int, handlers []Handler) error {
 			router.GET(handler.Route, handler.HandlerFunc)
 		case "POST":
 			router.POST(handler.Route, handler.HandlerFunc)
+		case "PUT":
+			router.PUT(handler.Route, handler.HandlerFunc)
 		default:
 			return fmt.Errorf("Method not implemented: %s\n", handler.Method)
 		}
