@@ -1,7 +1,7 @@
 <div class="task-container">
-<p> Create a task: <input [formControl]="descriptionControl" /></p>
+<p> Create a task: <input [formControl]="newTaskControl" /></p>
 <button (click)="onSubmit()"> + </button>
-input: {{ descriptionControl.value }}
+input: {{ newTaskControl.value }}
 @for (status of statuses(); track status) {
     <div [class]="status">
         <h2> {{ status }} </h2>

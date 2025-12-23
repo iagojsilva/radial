@@ -14,20 +14,20 @@ import { TasksService, Task } from "../../services/tasks.service"
     standalone: true,
 })
 export class TasksPage {
-    private _tasksService = inject(TasksService)
+    private readonly _tasksService = inject(TasksService)
     public readonly tasks = this._tasksService.tasks
     public readonly statuses = computed(() => uniq(this.tasks()?.map(task => task.status) ??[]))
 
-    public readonly descriptionControl: FormControl<string> = new FormControl("", {nonNullable: true})
+    public readonly newTaskControl: FormControl<string> = new FormControl("", {nonNullable: true})
 
     public onSubmit(): void {
-        const description = this.descriptionControl.value
+        const description = this.newTaskControl.value
         if (isNil(description)) {
             console.log("cannot create task with empty description")
             return
         }
         this._tasksService.createTask(description).subscribe()
-        this.descriptionControl.reset()
+        this.newTaskControl.reset()
     }
 }
 
