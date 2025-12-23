@@ -96,7 +96,7 @@ func MakeTasksHandlers(taskService *t.TaskService) []Handler {
 		}
 		c.JSON(200, task)
 	}
-	createOneTaskHandler := NewHandler("/tasks/:id", "POST", createOneTaskFunc)
+	createOneTaskHandler := NewHandler("/tasks", "POST", createOneTaskFunc)
 	handlers = append(handlers, createOneTaskHandler)
 
 	// update one task handler
