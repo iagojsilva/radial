@@ -6,13 +6,13 @@ serve: build
 
 add: build
 	./main add "Buy groceries"
-#   ./main add "Do homework"
-#   ./main add "Clean the house"
-#   ./main add "Workout"
-#   ./main add "Wash the dishes"
-#   ./main add "Take out the trash"
-#   ./main add "Pay electricity bill"
-#   ./main add "Pay internet bill"
+	./main add "Do homework"
+	./main add "Clean the house"
+	./main add "Workout"
+	./main add "Wash the dishes"
+	./main add "Take out the trash"
+	./main add "Pay electricity bill"
+	./main add "Pay internet bill"
 	./main list
 
 
