@@ -15,6 +15,11 @@ interface CreatableTask {
     description: string,
 }
 
+interface UpdatableTask {
+    description: string,
+    status: string,
+}
+
 // TODO: Get from environment
 const API_URL = "http://localhost:6969"
 
@@ -45,6 +50,12 @@ export class TasksService {
         const GET_ALL_PATH = "/tasks"
         const FULL_URL = API_URL + GET_ALL_PATH
         const creatableTask: CreatableTask = { description }
+        return this._httpClient.post<Task>(FULL_URL, creatableTask).pipe(tap(() => this._load()))
+    }
+    public updateTask(id: number, description: string | undefined, status: string | undefined): Observable<Task> {
+        const GET_ALL_PATH = "/tasks/" + id
+        const FULL_URL = API_URL + GET_ALL_PATH
+        const creatableTask: UpdatableTask = { description: description ?? "", status: status ?? ""}
         return this._httpClient.post<Task>(FULL_URL, creatableTask).pipe(tap(() => this._load()))
     }
 }
