@@ -1,10 +1,14 @@
 <div class="task-container">
-<p> Create a task: <input [formControl]="newTaskControl" /></p>
-<button (click)="onSubmit()"> + </button>
-input: {{ newTaskControl.value }}
+<div class="header">
+    <h2 class="title"> Suas tarefas </h2>
+    <div class="input-group">
+        <input placeholder="Adicione uma nova tarefa" [formControl]="newTaskControl" />
+        <button (click)="onSubmit()"> + </button>
+    </div>
+</div>
+
 @for (status of statuses(); track status) {
     <div [class]="status">
-        <h2> {{ status }} </h2>
         @for (task of tasks(); track task.id) {
             @if (task.status === status) {
                 <div class="input-group">
@@ -13,6 +17,7 @@ input: {{ newTaskControl.value }}
                         [value]="taskStatusToBoolean(task.status)"
                         [formControl]="getTaskFormControl(task.id, 'statusControl')"/>
                     <input
+                        [class.task-done]="taskStatusToBoolean(task.status)"
                         [formControl]="getTaskFormControl(task.id, 'descriptionControl')"
                         [value]="task.description"/>
                  </div>
