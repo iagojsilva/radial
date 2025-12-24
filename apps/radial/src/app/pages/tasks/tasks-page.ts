@@ -6,6 +6,11 @@ import { debounce, debounceTime, switchMap, startWith } from "rxjs/operators"
 
 import { TasksService, Task } from "../../services/tasks.service"
 
+type TasksFormControl = {
+    descriptionControl: FormControl<string>,
+    statusControl: FormControl<boolean>
+}
+
 @Component({
     selector: "radial-tasks-page",
     styleUrl: "./tasks-page.scss",
@@ -18,25 +23,36 @@ export class TasksPage implements OnInit {
     public readonly tasks = this._tasksService.tasks
     public readonly statuses = computed(() => uniq(this.tasks()?.map(task => task.status) ??[]))
 
-    public readonly tasksFormControl: Signal<Map<number, FormControl<string>>> = computed(() => this.tasks().reduce((tasksFormControl, task) => {
-        const formControl = new FormControl(task.description, { nonNullable: true })
-        tasksFormControl.set(task.id, formControl)
+    public readonly tasksFormControl: Signal<Map<number, TasksFormControl>> = computed(() => this.tasks().reduce((tasksFormControl, task) => {
+        const descriptionControl = new FormControl(task.description, { nonNullable: true })
+        const statusControl = new FormControl<boolean>(taskStatusToBoolean(task.status), { nonNullable: true })
+        const formControls: TasksFormControl = {
+            descriptionControl,
+            statusControl
+        }
+        tasksFormControl.set(task.id, formControls)
         return tasksFormControl
-    }, new Map<number, FormControl<string>>()))
+    }, new Map<number, TasksFormControl>()))
 
     public readonly newTaskControl: FormControl<string> = new FormControl("", {nonNullable: true})
 
     constructor(){
-        effect(() => this.tasksFormControl().forEach((formControl, id) => {
-            formControl.valueChanges.pipe(debounceTime(600), switchMap((value) => this._tasksService.updateTask(id, value.trim(), undefined))).subscribe((value) => {
-            })
+        effect(() => this.tasksFormControl().forEach((formControls, id) => {
+            formControls["descriptionControl"].valueChanges.pipe(
+                debounceTime(600),
+                switchMap((value) => this._tasksService.updateTask(id, value.trim(), undefined))
+            ).subscribe((value) => {})
+
+            formControls["statusControl"].valueChanges.pipe(
+                switchMap((value) => this._tasksService.updateTask(id, undefined, taskStatusToString(value)))
+            ).subscribe((value) => {})
         }))
     }
     public ngOnInit(): void {
     }
 
-    public getTaskFormControl(id: number): FormControl<string> {
-        return this.tasksFormControl().get(id)!
+    public getTaskFormControl(id: number, controlName: "descriptionControl" | "statusControl"): FormControl {
+        return this.tasksFormControl().get(id)?.[controlName]!
     }
 
     public onSubmit(): void {
@@ -48,5 +64,10 @@ export class TasksPage implements OnInit {
         this._tasksService.createTask(description).subscribe()
         this.newTaskControl.reset()
     }
+
+    public taskStatusToBoolean = taskStatusToBoolean
 }
 
+
+const taskStatusToBoolean = (taskStatus: string): boolean => taskStatus === "done" ? true : false
+const taskStatusToString = (taskStatus: boolean): string => taskStatus === true ? "done" : "todo"

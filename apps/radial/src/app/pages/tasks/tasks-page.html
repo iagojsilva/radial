@@ -7,7 +7,15 @@ input: {{ newTaskControl.value }}
         <h2> {{ status }} </h2>
         @for (task of tasks(); track task.id) {
             @if (task.status === status) {
-                <input [formControl]="getTaskFormControl(task.id)" [value]="task.description"/>
+                <div class="input-group">
+                    <input
+                        type="checkbox"
+                        [value]="taskStatusToBoolean(task.status)"
+                        [formControl]="getTaskFormControl(task.id, 'statusControl')"/>
+                    <input
+                        [formControl]="getTaskFormControl(task.id, 'descriptionControl')"
+                        [value]="task.description"/>
+                 </div>
             }
         }
     </div>
