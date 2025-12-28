@@ -7,22 +7,18 @@
     </div>
 </div>
 
-@for (status of statuses(); track status) {
-    <div [class]="status">
-        @for (task of tasks(); track task.id) {
-            @if (task.status === status) {
-                <div class="input-group">
-                    <input
-                        type="checkbox"
-                        [value]="taskStatusToBoolean(task.status)"
-                        [formControl]="getTaskFormControl(task.id, 'statusControl')"/>
-                    <input
-                        [class.task-done]="taskStatusToBoolean(task.status)"
-                        [formControl]="getTaskFormControl(task.id, 'descriptionControl')"
-                        [value]="task.description"/>
-                 </div>
-            }
-        }
-    </div>
-}
+<div>
+    @for (task of tasks(); track task.id) {
+            <div class="input-group">
+                <input
+                    type="checkbox"
+                    [value]="taskStatusToBoolean(task.status)"
+                    [formControl]="getTaskFormControl(task.id, 'statusControl')"/>
+                <input
+                    [class.task-done]="taskStatusToBoolean(task.status)"
+                    [formControl]="getTaskFormControl(task.id, 'descriptionControl')"
+                    [value]="task.description"/>
+             </div>
+    }
+</div>
 </div>

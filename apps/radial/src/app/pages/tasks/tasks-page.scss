@@ -6,10 +6,11 @@
 
   --bg-color: #fff;
   --border-color: #e5e5e5;
+  --plus-button-color: #8F9DA3;
 }
 
 .task-container {
-  padding: 80px 280px;
+  padding: 30px 80px;
   border-radius: 20px;
   height: 100%;
   display: flex;
@@ -20,6 +21,7 @@
 }
 
 .header .title {
+  font-weight: bold;
   padding: 0px 0px 16px 0;
 }
 
@@ -28,15 +30,16 @@
 }
 
 .header .input-group input {
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid var(--plus-button-color);
 }
 
 .header .input-group button {
-  background-color: #4E4E4E;
-  color: white;
+  background-color: transparent;
+  color: #444444;
+  border: 1px solid var(--plus-button-color);
   font-size: 18px;
-  border-radius: 10%;
-  border: none;
+  font-weight: light;
+  border-radius: 20%;
   margin-left: 8px;
   padding: 4px 10px;
 }

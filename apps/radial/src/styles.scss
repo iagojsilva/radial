@@ -9,8 +9,36 @@ html {
   box-sizing: inherit;
 }
 
+/* Regular face */
+@font-face {
+  font-family: 'dinround';
+  src: url('assets/fonts/dinroundpro.otf') format('opentype');
+  font-weight: normal; /* or 400 */
+  font-style: normal;
+  font-display: swap; /* Improves performance by showing fallback text while loading */
+}
+
+/* Bold face */
+@font-face {
+  font-family: 'dinround';
+  src: url('assets/fonts/dinroundpro_bold.otf') format('opentype');
+  font-weight: bold; /* or 700 */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Italic face */
+@font-face {
+  font-family: 'dinround';
+  src: url('assets/fonts/dinroundpro_light.otf') format('opentype');
+  font-weight: normal;
+  font-style: light;
+  font-display: swap;
+}
+
 body {
   background-color: var(--bg-color);
+  font-family: 'dinround', system-ui, sans-serif;
 }
 
 body, h1, h2, h3, h4, h5, h6, p, ol, ul {

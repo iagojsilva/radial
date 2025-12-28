@@ -21,7 +21,6 @@ type TasksFormControl = {
 export class TasksPage implements OnInit {
     private readonly _tasksService = inject(TasksService)
     public readonly tasks = this._tasksService.tasks
-    public readonly statuses = computed(() => uniq(this.tasks()?.map(task => task.status) ??[]))
 
     public readonly tasksFormControl: Signal<Map<number, TasksFormControl>> = computed(() => this.tasks().reduce((tasksFormControl, task) => {
         const descriptionControl = new FormControl(task.description, { nonNullable: true })
