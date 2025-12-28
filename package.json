@@ -4,7 +4,8 @@
   "license": "MIT",
   "scripts": {
     "dev:front": "nx serve radial",
-    "dev:back": "cd apps/radial-api && make serve"
+    "dev:back": "cd apps/radial-api && make serve",
+    "dev:full": "npm run dev:front & npm run dev:back"
   },
   "private": true,
   "dependencies": {
