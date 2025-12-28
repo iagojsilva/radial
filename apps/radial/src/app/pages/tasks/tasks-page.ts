@@ -11,6 +11,11 @@ type TasksFormControl = {
     statusControl: FormControl<boolean>
 }
 
+type TasksProgress = {
+    done: number,
+    todo: number
+}
+
 @Component({
     selector: "radial-tasks-page",
     styleUrl: "./tasks-page.scss",
@@ -21,6 +26,21 @@ type TasksFormControl = {
 export class TasksPage implements OnInit {
     private readonly _tasksService = inject(TasksService)
     public readonly tasks = this._tasksService.tasks
+    public readonly tasksProgress: Signal<TasksProgress> = computed(() => {
+        return this.tasks().reduce((tasksProgress, task) => {
+            switch (task.status) {
+                case "done":
+                    tasksProgress.done += 1
+                    break
+                case "todo":
+                    tasksProgress.todo += 1
+                    break
+                default:
+                    throw Error(`status not implemented ${task}`)
+            }
+            return tasksProgress
+        }, {done: 0, todo: 0} as TasksProgress)
+    })
 
     public readonly tasksFormControl: Signal<Map<number, TasksFormControl>> = computed(() => this.tasks().reduce((tasksFormControl, task) => {
         const descriptionControl = new FormControl(task.description, { nonNullable: true })

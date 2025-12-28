@@ -57,3 +57,12 @@ input {
 .input-group {
   display: flex;
 }
+
+.progress {
+  font-weight: normal;
+  margin: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-bottom: 3px solid var(--border-color);
+  border-radius: 18px;
+}
