@@ -4,7 +4,8 @@
   justify-content: center;
   margin-top: 150px;
 
-  --bg-color: #fff
+  --bg-color: #fff;
+  --border-color: #e5e5e5;
 }
 
 .task-container {
@@ -15,7 +16,7 @@
   justify-content: center;
   flex-direction: column;
   background-color: var(--bg-color);
-  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  border: 1px solid var(--border-color);
 }
 
 .header .title {
